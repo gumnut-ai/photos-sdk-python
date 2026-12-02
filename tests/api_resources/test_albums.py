@@ -153,6 +153,7 @@ class TestAlbums:
             limit=1,
             name="name",
             starting_after_id="starting_after_id",
+            state="live",
         )
         assert_matches_type(SyncCursorPage[AlbumResponse], album, path=["response"])
 
@@ -354,6 +355,7 @@ class TestAsyncAlbums:
             limit=1,
             name="name",
             starting_after_id="starting_after_id",
+            state="live",
         )
         assert_matches_type(AsyncCursorPage[AlbumResponse], album, path=["response"])
 

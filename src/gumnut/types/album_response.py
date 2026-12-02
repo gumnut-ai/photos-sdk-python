@@ -48,3 +48,10 @@ class AlbumResponse(BaseModel):
 
     start_date: Optional[datetime] = None
     """The oldest asset date (local_datetime) in the album, or null if empty"""
+
+    trashed_at: Optional[datetime] = None
+    """When this album was moved to trash (ISO 8601, UTC).
+
+    `null` for live albums. Albums in trash are excluded from default list results
+    and keep their assets.
+    """

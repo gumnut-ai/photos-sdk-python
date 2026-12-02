@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from typing import Optional
+from typing_extensions import Literal
 
 import httpx
 
@@ -81,9 +82,11 @@ class AlbumsResource(SyncAPIResource):
         create fields must match; omitted fields leave existing values intact. A
         different supplied value returns 409 without changing the record; repeating that
         request does not resolve the conflict. Omitting the name uses the default name
-        New Album. A new album starts empty; add assets to it to populate it. A reused
-        album may already contain assets. Does not delete existing records. To rename an
-        existing album, update it instead of creating a new one.
+        New Album. A name held by an album in trash also returns 409; restore that album
+        and rename it, or permanently delete it, first. A new album starts empty; add
+        assets to it to populate it. A reused album may already contain assets. Does not
+        delete existing records. To rename an existing album, update it instead of
+        creating a new one.
 
         Args:
           description: Optional free-form description shown alongside the album name.
@@ -134,7 +137,8 @@ class AlbumsResource(SyncAPIResource):
 
         The
         response is metadata only and does not include the album's assets — to get them,
-        list assets with `album_id`.
+        list assets with `album_id`. Returns an album in trash too, with `trashed_at`
+        set; its assets are hidden until it is restored.
 
         Args:
           album_id: Album ID (with `album_` prefix) to fetch.
@@ -178,8 +182,9 @@ class AlbumsResource(SyncAPIResource):
         unchanged; a null description or cover clears that field. Does not delete the
         album or its assets. Renaming to another record's name in the same library
         returns 409. Names ignore case and surrounding whitespace; retrying the same
-        collision does not resolve it. Does not change which assets are in the album;
-        add or remove the album's assets for that.
+        collision does not resolve it. An album in trash returns 404 until it is
+        restored. Does not change which assets are in the album; add or remove the
+        album's assets for that.
 
         Args:
           album_id: Album ID (with `album_` prefix) of the album to rename or re-describe.
@@ -229,6 +234,7 @@ class AlbumsResource(SyncAPIResource):
         limit: int | Omit = omit,
         name: Optional[str] | Omit = omit,
         starting_after_id: Optional[str] | Omit = omit,
+        state: Literal["live", "trashed", "all"] | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
         extra_headers: Headers | None = None,
@@ -240,6 +246,9 @@ class AlbumsResource(SyncAPIResource):
         Returns a paginated list of albums ordered by creation time (newest first),
         optionally filtered by name, asset membership or ID. Use this to enumerate a
         user's albums or to find which albums contain a specific asset (via `asset_id`).
+
+        By default albums in trash are excluded. Pass `state=trashed` to list them, most
+        recently trashed first, or `state=all` for both.
 
         Returns album metadata only — to list the assets inside an album, list assets
         with `album_id`.
@@ -267,6 +276,9 @@ class AlbumsResource(SyncAPIResource):
           starting_after_id: Cursor for pagination. Pass the `id` of the last album in the previous
               response's `data` to fetch the next page. Omit for the first page.
 
+          state: Which albums to return: `live` (default; excludes albums in trash), `trashed`
+              (only albums in trash, most recently trashed first), or `all` (both).
+
           extra_headers: Send extra headers
 
           extra_query: Add additional query parameters to the request
@@ -291,6 +303,7 @@ class AlbumsResource(SyncAPIResource):
                         "limit": limit,
                         "name": name,
                         "starting_after_id": starting_after_id,
+                        "state": state,
                     },
                     album_list_params.AlbumListParams,
                 ),
@@ -309,12 +322,13 @@ class AlbumsResource(SyncAPIResource):
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> DeletionResponse:
-        """Deletes the album itself.
+        """Permanently deletes the album itself, in or out of trash.
 
-        Assets that were in the album remain in the library —
-        only the album and its asset-links are removed. To soft-delete the underlying
-        assets, move them to trash; to detach specific assets from an album you keep,
-        remove them from the album.
+        Assets that were in
+        the album remain in the library — only the album and its asset-links are
+        removed. To remove the album recoverably, move it to trash instead. To
+        soft-delete the underlying assets, move them to trash; to detach specific assets
+        from an album you keep, remove them from the album.
 
         Args:
           album_id: Album ID (with `album_` prefix) of the album to delete.
@@ -386,9 +400,11 @@ class AsyncAlbumsResource(AsyncAPIResource):
         create fields must match; omitted fields leave existing values intact. A
         different supplied value returns 409 without changing the record; repeating that
         request does not resolve the conflict. Omitting the name uses the default name
-        New Album. A new album starts empty; add assets to it to populate it. A reused
-        album may already contain assets. Does not delete existing records. To rename an
-        existing album, update it instead of creating a new one.
+        New Album. A name held by an album in trash also returns 409; restore that album
+        and rename it, or permanently delete it, first. A new album starts empty; add
+        assets to it to populate it. A reused album may already contain assets. Does not
+        delete existing records. To rename an existing album, update it instead of
+        creating a new one.
 
         Args:
           description: Optional free-form description shown alongside the album name.
@@ -439,7 +455,8 @@ class AsyncAlbumsResource(AsyncAPIResource):
 
         The
         response is metadata only and does not include the album's assets — to get them,
-        list assets with `album_id`.
+        list assets with `album_id`. Returns an album in trash too, with `trashed_at`
+        set; its assets are hidden until it is restored.
 
         Args:
           album_id: Album ID (with `album_` prefix) to fetch.
@@ -483,8 +500,9 @@ class AsyncAlbumsResource(AsyncAPIResource):
         unchanged; a null description or cover clears that field. Does not delete the
         album or its assets. Renaming to another record's name in the same library
         returns 409. Names ignore case and surrounding whitespace; retrying the same
-        collision does not resolve it. Does not change which assets are in the album;
-        add or remove the album's assets for that.
+        collision does not resolve it. An album in trash returns 404 until it is
+        restored. Does not change which assets are in the album; add or remove the
+        album's assets for that.
 
         Args:
           album_id: Album ID (with `album_` prefix) of the album to rename or re-describe.
@@ -534,6 +552,7 @@ class AsyncAlbumsResource(AsyncAPIResource):
         limit: int | Omit = omit,
         name: Optional[str] | Omit = omit,
         starting_after_id: Optional[str] | Omit = omit,
+        state: Literal["live", "trashed", "all"] | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
         extra_headers: Headers | None = None,
@@ -545,6 +564,9 @@ class AsyncAlbumsResource(AsyncAPIResource):
         Returns a paginated list of albums ordered by creation time (newest first),
         optionally filtered by name, asset membership or ID. Use this to enumerate a
         user's albums or to find which albums contain a specific asset (via `asset_id`).
+
+        By default albums in trash are excluded. Pass `state=trashed` to list them, most
+        recently trashed first, or `state=all` for both.
 
         Returns album metadata only — to list the assets inside an album, list assets
         with `album_id`.
@@ -572,6 +594,9 @@ class AsyncAlbumsResource(AsyncAPIResource):
           starting_after_id: Cursor for pagination. Pass the `id` of the last album in the previous
               response's `data` to fetch the next page. Omit for the first page.
 
+          state: Which albums to return: `live` (default; excludes albums in trash), `trashed`
+              (only albums in trash, most recently trashed first), or `all` (both).
+
           extra_headers: Send extra headers
 
           extra_query: Add additional query parameters to the request
@@ -596,6 +621,7 @@ class AsyncAlbumsResource(AsyncAPIResource):
                         "limit": limit,
                         "name": name,
                         "starting_after_id": starting_after_id,
+                        "state": state,
                     },
                     album_list_params.AlbumListParams,
                 ),
@@ -614,12 +640,13 @@ class AsyncAlbumsResource(AsyncAPIResource):
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> DeletionResponse:
-        """Deletes the album itself.
+        """Permanently deletes the album itself, in or out of trash.
 
-        Assets that were in the album remain in the library —
-        only the album and its asset-links are removed. To soft-delete the underlying
-        assets, move them to trash; to detach specific assets from an album you keep,
-        remove them from the album.
+        Assets that were in
+        the album remain in the library — only the album and its asset-links are
+        removed. To remove the album recoverably, move it to trash instead. To
+        soft-delete the underlying assets, move them to trash; to detach specific assets
+        from an album you keep, remove them from the album.
 
         Args:
           album_id: Album ID (with `album_` prefix) of the album to delete.

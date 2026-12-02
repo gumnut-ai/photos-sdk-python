@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from typing import Optional
-from typing_extensions import TypedDict
+from typing_extensions import Literal, TypedDict
 
 from .._types import SequenceNotStr
 
@@ -46,4 +46,10 @@ class AlbumListParams(TypedDict, total=False):
 
     Pass the `id` of the last album in the previous response's `data` to fetch the
     next page. Omit for the first page.
+    """
+
+    state: Literal["live", "trashed", "all"]
+    """
+    Which albums to return: `live` (default; excludes albums in trash), `trashed`
+    (only albums in trash, most recently trashed first), or `all` (both).
     """
