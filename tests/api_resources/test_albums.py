@@ -215,6 +215,82 @@ class TestAlbums:
                 "",
             )
 
+    @parametrize
+    def test_method_restore(self, client: Gumnut) -> None:
+        album = client.albums.restore(
+            "album_id",
+        )
+        assert_matches_type(AlbumResponse, album, path=["response"])
+
+    @parametrize
+    def test_raw_response_restore(self, client: Gumnut) -> None:
+        response = client.albums.with_raw_response.restore(
+            "album_id",
+        )
+
+        assert response.is_closed is True
+        assert response.http_request.headers.get("X-Gumnut-Lang") == "python"
+        album = response.parse()
+        assert_matches_type(AlbumResponse, album, path=["response"])
+
+    @parametrize
+    def test_streaming_response_restore(self, client: Gumnut) -> None:
+        with client.albums.with_streaming_response.restore(
+            "album_id",
+        ) as response:
+            assert not response.is_closed
+            assert response.http_request.headers.get("X-Gumnut-Lang") == "python"
+
+            album = response.parse()
+            assert_matches_type(AlbumResponse, album, path=["response"])
+
+        assert cast(Any, response.is_closed) is True
+
+    @parametrize
+    def test_path_params_restore(self, client: Gumnut) -> None:
+        with pytest.raises(ValueError, match=r"Expected a non-empty value for `album_id` but received ''"):
+            client.albums.with_raw_response.restore(
+                "",
+            )
+
+    @parametrize
+    def test_method_trash(self, client: Gumnut) -> None:
+        album = client.albums.trash(
+            "album_id",
+        )
+        assert_matches_type(DeletionResponse, album, path=["response"])
+
+    @parametrize
+    def test_raw_response_trash(self, client: Gumnut) -> None:
+        response = client.albums.with_raw_response.trash(
+            "album_id",
+        )
+
+        assert response.is_closed is True
+        assert response.http_request.headers.get("X-Gumnut-Lang") == "python"
+        album = response.parse()
+        assert_matches_type(DeletionResponse, album, path=["response"])
+
+    @parametrize
+    def test_streaming_response_trash(self, client: Gumnut) -> None:
+        with client.albums.with_streaming_response.trash(
+            "album_id",
+        ) as response:
+            assert not response.is_closed
+            assert response.http_request.headers.get("X-Gumnut-Lang") == "python"
+
+            album = response.parse()
+            assert_matches_type(DeletionResponse, album, path=["response"])
+
+        assert cast(Any, response.is_closed) is True
+
+    @parametrize
+    def test_path_params_trash(self, client: Gumnut) -> None:
+        with pytest.raises(ValueError, match=r"Expected a non-empty value for `album_id` but received ''"):
+            client.albums.with_raw_response.trash(
+                "",
+            )
+
 
 class TestAsyncAlbums:
     parametrize = pytest.mark.parametrize(
@@ -414,5 +490,81 @@ class TestAsyncAlbums:
     async def test_path_params_delete(self, async_client: AsyncGumnut) -> None:
         with pytest.raises(ValueError, match=r"Expected a non-empty value for `album_id` but received ''"):
             await async_client.albums.with_raw_response.delete(
+                "",
+            )
+
+    @parametrize
+    async def test_method_restore(self, async_client: AsyncGumnut) -> None:
+        album = await async_client.albums.restore(
+            "album_id",
+        )
+        assert_matches_type(AlbumResponse, album, path=["response"])
+
+    @parametrize
+    async def test_raw_response_restore(self, async_client: AsyncGumnut) -> None:
+        response = await async_client.albums.with_raw_response.restore(
+            "album_id",
+        )
+
+        assert response.is_closed is True
+        assert response.http_request.headers.get("X-Gumnut-Lang") == "python"
+        album = await response.parse()
+        assert_matches_type(AlbumResponse, album, path=["response"])
+
+    @parametrize
+    async def test_streaming_response_restore(self, async_client: AsyncGumnut) -> None:
+        async with async_client.albums.with_streaming_response.restore(
+            "album_id",
+        ) as response:
+            assert not response.is_closed
+            assert response.http_request.headers.get("X-Gumnut-Lang") == "python"
+
+            album = await response.parse()
+            assert_matches_type(AlbumResponse, album, path=["response"])
+
+        assert cast(Any, response.is_closed) is True
+
+    @parametrize
+    async def test_path_params_restore(self, async_client: AsyncGumnut) -> None:
+        with pytest.raises(ValueError, match=r"Expected a non-empty value for `album_id` but received ''"):
+            await async_client.albums.with_raw_response.restore(
+                "",
+            )
+
+    @parametrize
+    async def test_method_trash(self, async_client: AsyncGumnut) -> None:
+        album = await async_client.albums.trash(
+            "album_id",
+        )
+        assert_matches_type(DeletionResponse, album, path=["response"])
+
+    @parametrize
+    async def test_raw_response_trash(self, async_client: AsyncGumnut) -> None:
+        response = await async_client.albums.with_raw_response.trash(
+            "album_id",
+        )
+
+        assert response.is_closed is True
+        assert response.http_request.headers.get("X-Gumnut-Lang") == "python"
+        album = await response.parse()
+        assert_matches_type(DeletionResponse, album, path=["response"])
+
+    @parametrize
+    async def test_streaming_response_trash(self, async_client: AsyncGumnut) -> None:
+        async with async_client.albums.with_streaming_response.trash(
+            "album_id",
+        ) as response:
+            assert not response.is_closed
+            assert response.http_request.headers.get("X-Gumnut-Lang") == "python"
+
+            album = await response.parse()
+            assert_matches_type(DeletionResponse, album, path=["response"])
+
+        assert cast(Any, response.is_closed) is True
+
+    @parametrize
+    async def test_path_params_trash(self, async_client: AsyncGumnut) -> None:
+        with pytest.raises(ValueError, match=r"Expected a non-empty value for `album_id` but received ''"):
+            await async_client.albums.with_raw_response.trash(
                 "",
             )

@@ -351,6 +351,89 @@ class AlbumsResource(SyncAPIResource):
             cast_to=DeletionResponse,
         )
 
+    def restore(
+        self,
+        album_id: str,
+        *,
+        # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
+        # The extra values given here take precedence over values defined on the client or passed to this method.
+        extra_headers: Headers | None = None,
+        extra_query: Query | None = None,
+        extra_body: Body | None = None,
+        timeout: float | httpx.Timeout | None | NotGiven = not_given,
+    ) -> AlbumResponse:
+        """
+        Restores an album from trash with the same ID, name, description, cover and
+        assets. Assets permanently deleted while the album was in trash are gone from
+        it; assets in trash stay hidden until they are restored. Succeeds on an album
+        that is not in trash, so repeating it or racing another member's restore is
+        harmless. Returns the album. Reverses moving an album to trash; list albums with
+        `state=trashed` to find them. To restore photos, restore the assets.
+
+        Args:
+          album_id: Album ID (with `album_` prefix) of the album to restore.
+
+          extra_headers: Send extra headers
+
+          extra_query: Add additional query parameters to the request
+
+          extra_body: Add additional JSON properties to the request
+
+          timeout: Override the client-level default timeout for this request, in seconds
+        """
+        if not album_id:
+            raise ValueError(f"Expected a non-empty value for `album_id` but received {album_id!r}")
+        return self._post(
+            path_template("/api/albums/{album_id}/restore", album_id=album_id),
+            options=make_request_options(
+                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+            ),
+            cast_to=AlbumResponse,
+        )
+
+    def trash(
+        self,
+        album_id: str,
+        *,
+        # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
+        # The extra values given here take precedence over values defined on the client or passed to this method.
+        extra_headers: Headers | None = None,
+        extra_query: Query | None = None,
+        extra_body: Body | None = None,
+        timeout: float | httpx.Timeout | None | NotGiven = not_given,
+    ) -> DeletionResponse:
+        """Moves the album to trash.
+
+        It disappears from album lists, album filters and
+        search for every member of the library, but keeps its name, description, cover
+        and assets. The assets themselves stay in the library. Idempotent: trashing an
+        album already in trash changes nothing. An album in trash is permanently deleted
+        after 90 days. While in trash, fetching it by ID returns it with `trashed_at`
+        set, its name stays reserved, and it cannot be updated or have assets added or
+        removed. Restore the album to undo it. To trash its photos as well, move the
+        assets to trash.
+
+        Args:
+          album_id: Album ID (with `album_` prefix) of the album to trash.
+
+          extra_headers: Send extra headers
+
+          extra_query: Add additional query parameters to the request
+
+          extra_body: Add additional JSON properties to the request
+
+          timeout: Override the client-level default timeout for this request, in seconds
+        """
+        if not album_id:
+            raise ValueError(f"Expected a non-empty value for `album_id` but received {album_id!r}")
+        return self._post(
+            path_template("/api/albums/{album_id}/trash", album_id=album_id),
+            options=make_request_options(
+                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+            ),
+            cast_to=DeletionResponse,
+        )
+
 
 class AsyncAlbumsResource(AsyncAPIResource):
     """User-curated collections of assets."""
@@ -669,6 +752,89 @@ class AsyncAlbumsResource(AsyncAPIResource):
             cast_to=DeletionResponse,
         )
 
+    async def restore(
+        self,
+        album_id: str,
+        *,
+        # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
+        # The extra values given here take precedence over values defined on the client or passed to this method.
+        extra_headers: Headers | None = None,
+        extra_query: Query | None = None,
+        extra_body: Body | None = None,
+        timeout: float | httpx.Timeout | None | NotGiven = not_given,
+    ) -> AlbumResponse:
+        """
+        Restores an album from trash with the same ID, name, description, cover and
+        assets. Assets permanently deleted while the album was in trash are gone from
+        it; assets in trash stay hidden until they are restored. Succeeds on an album
+        that is not in trash, so repeating it or racing another member's restore is
+        harmless. Returns the album. Reverses moving an album to trash; list albums with
+        `state=trashed` to find them. To restore photos, restore the assets.
+
+        Args:
+          album_id: Album ID (with `album_` prefix) of the album to restore.
+
+          extra_headers: Send extra headers
+
+          extra_query: Add additional query parameters to the request
+
+          extra_body: Add additional JSON properties to the request
+
+          timeout: Override the client-level default timeout for this request, in seconds
+        """
+        if not album_id:
+            raise ValueError(f"Expected a non-empty value for `album_id` but received {album_id!r}")
+        return await self._post(
+            path_template("/api/albums/{album_id}/restore", album_id=album_id),
+            options=make_request_options(
+                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+            ),
+            cast_to=AlbumResponse,
+        )
+
+    async def trash(
+        self,
+        album_id: str,
+        *,
+        # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
+        # The extra values given here take precedence over values defined on the client or passed to this method.
+        extra_headers: Headers | None = None,
+        extra_query: Query | None = None,
+        extra_body: Body | None = None,
+        timeout: float | httpx.Timeout | None | NotGiven = not_given,
+    ) -> DeletionResponse:
+        """Moves the album to trash.
+
+        It disappears from album lists, album filters and
+        search for every member of the library, but keeps its name, description, cover
+        and assets. The assets themselves stay in the library. Idempotent: trashing an
+        album already in trash changes nothing. An album in trash is permanently deleted
+        after 90 days. While in trash, fetching it by ID returns it with `trashed_at`
+        set, its name stays reserved, and it cannot be updated or have assets added or
+        removed. Restore the album to undo it. To trash its photos as well, move the
+        assets to trash.
+
+        Args:
+          album_id: Album ID (with `album_` prefix) of the album to trash.
+
+          extra_headers: Send extra headers
+
+          extra_query: Add additional query parameters to the request
+
+          extra_body: Add additional JSON properties to the request
+
+          timeout: Override the client-level default timeout for this request, in seconds
+        """
+        if not album_id:
+            raise ValueError(f"Expected a non-empty value for `album_id` but received {album_id!r}")
+        return await self._post(
+            path_template("/api/albums/{album_id}/trash", album_id=album_id),
+            options=make_request_options(
+                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+            ),
+            cast_to=DeletionResponse,
+        )
+
 
 class AlbumsResourceWithRawResponse:
     def __init__(self, albums: AlbumsResource) -> None:
@@ -688,6 +854,12 @@ class AlbumsResourceWithRawResponse:
         )
         self.delete = to_raw_response_wrapper(
             albums.delete,
+        )
+        self.restore = to_raw_response_wrapper(
+            albums.restore,
+        )
+        self.trash = to_raw_response_wrapper(
+            albums.trash,
         )
 
     @cached_property
@@ -715,6 +887,12 @@ class AsyncAlbumsResourceWithRawResponse:
         self.delete = async_to_raw_response_wrapper(
             albums.delete,
         )
+        self.restore = async_to_raw_response_wrapper(
+            albums.restore,
+        )
+        self.trash = async_to_raw_response_wrapper(
+            albums.trash,
+        )
 
     @cached_property
     def assets_associations(self) -> AsyncAssetsAssociationsResourceWithRawResponse:
@@ -741,6 +919,12 @@ class AlbumsResourceWithStreamingResponse:
         self.delete = to_streamed_response_wrapper(
             albums.delete,
         )
+        self.restore = to_streamed_response_wrapper(
+            albums.restore,
+        )
+        self.trash = to_streamed_response_wrapper(
+            albums.trash,
+        )
 
     @cached_property
     def assets_associations(self) -> AssetsAssociationsResourceWithStreamingResponse:
@@ -766,6 +950,12 @@ class AsyncAlbumsResourceWithStreamingResponse:
         )
         self.delete = async_to_streamed_response_wrapper(
             albums.delete,
+        )
+        self.restore = async_to_streamed_response_wrapper(
+            albums.restore,
+        )
+        self.trash = async_to_streamed_response_wrapper(
+            albums.trash,
         )
 
     @cached_property

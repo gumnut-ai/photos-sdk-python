@@ -48,6 +48,7 @@ from .asset_move_response import AssetMoveResponse as AssetMoveResponse
 from .library_list_params import LibraryListParams as LibraryListParams
 from .person_merge_params import PersonMergeParams as PersonMergeParams
 from .album_asset_response import AlbumAssetResponse as AlbumAssetResponse
+from .album_trash_response import AlbumTrashResponse as AlbumTrashResponse
 from .asset_count_response import AssetCountResponse as AssetCountResponse
 from .asset_restore_params import AssetRestoreParams as AssetRestoreParams
 from .asset_trash_response import AssetTrashResponse as AssetTrashResponse

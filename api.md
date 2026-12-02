@@ -97,7 +97,7 @@ Methods:
 Types:
 
 ```python
-from gumnut.types import AlbumResponse, AlbumDeleteResponse
+from gumnut.types import AlbumResponse, AlbumDeleteResponse, AlbumTrashResponse
 ```
 
 Methods:
@@ -107,6 +107,8 @@ Methods:
 - <code title="patch /api/albums/{album_id}">client.albums.<a href="./src/gumnut/resources/albums/albums.py">update</a>(album_id, \*\*<a href="src/gumnut/types/album_update_params.py">params</a>) -> <a href="./src/gumnut/types/album_response.py">AlbumResponse</a></code>
 - <code title="get /api/albums">client.albums.<a href="./src/gumnut/resources/albums/albums.py">list</a>(\*\*<a href="src/gumnut/types/album_list_params.py">params</a>) -> <a href="./src/gumnut/types/album_response.py">SyncCursorPage[AlbumResponse]</a></code>
 - <code title="delete /api/albums/{album_id}">client.albums.<a href="./src/gumnut/resources/albums/albums.py">delete</a>(album_id) -> <a href="./src/gumnut/types/shared/deletion_response.py">DeletionResponse</a></code>
+- <code title="post /api/albums/{album_id}/restore">client.albums.<a href="./src/gumnut/resources/albums/albums.py">restore</a>(album_id) -> <a href="./src/gumnut/types/album_response.py">AlbumResponse</a></code>
+- <code title="post /api/albums/{album_id}/trash">client.albums.<a href="./src/gumnut/resources/albums/albums.py">trash</a>(album_id) -> <a href="./src/gumnut/types/shared/deletion_response.py">DeletionResponse</a></code>
 
 ## AssetsAssociations
 
