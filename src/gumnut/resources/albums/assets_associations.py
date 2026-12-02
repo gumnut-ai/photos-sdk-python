@@ -16,8 +16,8 @@ from ..._response import (
 )
 from ..._base_client import make_request_options
 from ...types.albums import assets_association_add_params, assets_association_remove_params
-from ...types.shared.deletion_response import DeletionResponse
 from ...types.albums.assets_association_add_response import AssetsAssociationAddResponse
+from ...types.albums.assets_association_remove_response import AssetsAssociationRemoveResponse
 
 __all__ = ["AssetsAssociationsResource", "AsyncAssetsAssociationsResource"]
 
@@ -101,13 +101,14 @@ class AssetsAssociationsResource(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
-    ) -> DeletionResponse:
+    ) -> AssetsAssociationRemoveResponse:
         """Detaches one or more assets from the given album.
 
         The assets themselves remain
-        in the library and in any other albums they belong to. Move assets to trash to
-        soft-delete them entirely. To empty an album completely, list its album-asset
-        links and remove those assets, or delete the album itself.
+        in the library and in any other albums they belong to. IDs not in the album are
+        skipped without error and returned as `not_in_album_assets`. Move assets to
+        trash to soft-delete them entirely. To empty an album completely, list its
+        album-asset links and remove those assets, or delete the album itself.
 
         Args:
           album_id: Album ID (with `album_` prefix) of the album to detach assets from.
@@ -133,7 +134,7 @@ class AssetsAssociationsResource(SyncAPIResource):
             options=make_request_options(
                 extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
             ),
-            cast_to=DeletionResponse,
+            cast_to=AssetsAssociationRemoveResponse,
         )
 
 
@@ -218,13 +219,14 @@ class AsyncAssetsAssociationsResource(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
-    ) -> DeletionResponse:
+    ) -> AssetsAssociationRemoveResponse:
         """Detaches one or more assets from the given album.
 
         The assets themselves remain
-        in the library and in any other albums they belong to. Move assets to trash to
-        soft-delete them entirely. To empty an album completely, list its album-asset
-        links and remove those assets, or delete the album itself.
+        in the library and in any other albums they belong to. IDs not in the album are
+        skipped without error and returned as `not_in_album_assets`. Move assets to
+        trash to soft-delete them entirely. To empty an album completely, list its
+        album-asset links and remove those assets, or delete the album itself.
 
         Args:
           album_id: Album ID (with `album_` prefix) of the album to detach assets from.
@@ -250,7 +252,7 @@ class AsyncAssetsAssociationsResource(AsyncAPIResource):
             options=make_request_options(
                 extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
             ),
-            cast_to=DeletionResponse,
+            cast_to=AssetsAssociationRemoveResponse,
         )
 
 
