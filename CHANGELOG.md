@@ -2,17 +2,20 @@
 
 ## [0.191.0](https://github.com/gumnut-ai/photos-sdk-python/compare/v0.190.0...v0.191.0) (2026-12-02)
 
-
 ### Features
 
-* **api:** api update ([d3d169a](https://github.com/gumnut-ai/photos-sdk-python/commit/d3d169af2089bf4cc2bd42023e5f736e4a4a6476))
-* **api:** api update ([0a4f618](https://github.com/gumnut-ai/photos-sdk-python/commit/0a4f6189f7c75281f52a2e4bccdd48dc13f9b3a2))
-* **api:** map album trash and restore methods ([#201](https://github.com/gumnut-ai/photos-sdk-python/issues/201)) ([acb1891](https://github.com/gumnut-ai/photos-sdk-python/commit/acb189139399fb5a05f8e30131685368a10608eb))
+* **albums:** albums can now be moved to trash and restored. `albums.trash(album_id)` hides an album from album lists, album filters and search, but keeps its name, description, cover and assets; the photos themselves stay in the library. `albums.restore(album_id)` brings it back unchanged and returns the `AlbumResponse`. Both are safe to repeat. An album left in trash is permanently deleted after 90 days. `albums.delete()` still deletes the album permanently, in or out of trash. ([acb1891](https://github.com/gumnut-ai/photos-sdk-python/commit/acb189139399fb5a05f8e30131685368a10608eb))
+* **albums:** `AlbumResponse` has a new `trashed_at` field, set while the album is in trash and `None` otherwise. `albums.retrieve()` still returns an album in trash, with `trashed_at` set. ([0a4f618](https://github.com/gumnut-ai/photos-sdk-python/commit/0a4f6189f7c75281f52a2e4bccdd48dc13f9b3a2)), ([d3d169a](https://github.com/gumnut-ai/photos-sdk-python/commit/d3d169af2089bf4cc2bd42023e5f736e4a4a6476))
+* **albums:** `albums.list()` takes a `state` parameter: `"live"` (the default), `"trashed"` (most recently trashed first) or `"all"`. ([0a4f618](https://github.com/gumnut-ai/photos-sdk-python/commit/0a4f6189f7c75281f52a2e4bccdd48dc13f9b3a2))
+* **events:** `events.get()` and `events.list()` can return the new `album_trashed` and `album_restored` event types. `album_deleted` still means permanent deletion. Neither comes with `album_asset_*` events: on `album_trashed`, drop the album from your copy; on `album_restored`, re-read the album and its memberships. ([0a4f618](https://github.com/gumnut-ai/photos-sdk-python/commit/0a4f6189f7c75281f52a2e4bccdd48dc13f9b3a2))
 
+### API behavior
 
-### Chores
+These come from the API, not this release, and apply to every SDK version:
 
-* **deps:** update dependency glob to v14.0.6 [security] ([#199](https://github.com/gumnut-ai/photos-sdk-python/issues/199)) ([af6dc90](https://github.com/gumnut-ai/photos-sdk-python/commit/af6dc902ec08b9f7003fda8376dbd88c4ed3c4ec))
+* `albums.list()` now leaves out albums in trash unless you pass `state="trashed"` or `state="all"`.
+* `albums.update()`, `albums.assets_associations.add()` and `albums.assets_associations.remove()` raise `NotFoundError` while the album is in trash. Restore it first.
+* An album in trash keeps its name reserved: `albums.create()` or `albums.update()` with that name raises `ConflictError` (409).
 
 ## [0.190.0](https://github.com/gumnut-ai/photos-sdk-python/compare/v0.189.0...v0.190.0) (2026-12-02)
 
