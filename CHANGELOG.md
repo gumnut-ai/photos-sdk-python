@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.190.0](https://github.com/gumnut-ai/photos-sdk-python/compare/v0.189.0...v0.190.0) (2026-12-02)
+
+### ⚠ BREAKING CHANGES
+
+* **albums:** `albums.assets_associations.remove()` now reports which assets it removed. It returns an `AssetsAssociationRemoveResponse` with two lists of asset IDs instead of an empty `DeletionResponse`. `removed_assets` lists the IDs this call removed from the album. `not_in_album_assets` lists every other requested ID: IDs that were never in the album, IDs another request removed first, and IDs an earlier attempt removed before the SDK retried the call. These are not errors. Each distinct requested ID appears in exactly one list, in no guaranteed order. To undo a removal, re-add only `removed_assets`. `AssetsAssociationRemoveResponse` is no longer an alias of `DeletionResponse`, so `isinstance(result, DeletionResponse)` is now `False` and type checkers reject annotating the result as `DeletionResponse`; use `AssetsAssociationRemoveResponse` instead. ([c0320b4](https://github.com/gumnut-ai/photos-sdk-python/commit/c0320b48cfee1dedeeae7249bdac5f74a415be5f))
+
 ## [0.189.0](https://github.com/gumnut-ai/photos-sdk-python/compare/v0.188.0...v0.189.0) (2026-11-24)
 
 ### Features
