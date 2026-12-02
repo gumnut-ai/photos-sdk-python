@@ -52,6 +52,7 @@ class AlbumResponse(BaseModel):
     trashed_at: Optional[datetime] = None
     """When this album was moved to trash (ISO 8601, UTC).
 
-    `null` for live albums. Albums in trash are excluded from default list results
-    and keep their assets.
+    `null` for live albums. Albums in trash are excluded from default list results,
+    keep their assets, and are permanently deleted after the configured retention
+    window.
     """
