@@ -1,5 +1,19 @@
 # Changelog
 
+## [0.191.0](https://github.com/gumnut-ai/photos-sdk-python/compare/v0.190.0...v0.191.0) (2026-12-02)
+
+
+### Features
+
+* **api:** api update ([d3d169a](https://github.com/gumnut-ai/photos-sdk-python/commit/d3d169af2089bf4cc2bd42023e5f736e4a4a6476))
+* **api:** api update ([0a4f618](https://github.com/gumnut-ai/photos-sdk-python/commit/0a4f6189f7c75281f52a2e4bccdd48dc13f9b3a2))
+* **api:** map album trash and restore methods ([#201](https://github.com/gumnut-ai/photos-sdk-python/issues/201)) ([acb1891](https://github.com/gumnut-ai/photos-sdk-python/commit/acb189139399fb5a05f8e30131685368a10608eb))
+
+
+### Chores
+
+* **deps:** update dependency glob to v14.0.6 [security] ([#199](https://github.com/gumnut-ai/photos-sdk-python/issues/199)) ([af6dc90](https://github.com/gumnut-ai/photos-sdk-python/commit/af6dc902ec08b9f7003fda8376dbd88c4ed3c4ec))
+
 ## [0.190.0](https://github.com/gumnut-ai/photos-sdk-python/compare/v0.189.0...v0.190.0) (2026-12-02)
 
 ### ⚠ BREAKING CHANGES
