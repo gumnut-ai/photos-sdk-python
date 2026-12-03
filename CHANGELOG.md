@@ -1,5 +1,18 @@
 # Changelog
 
+## [0.192.0](https://github.com/gumnut-ai/photos-sdk-python/compare/v0.191.0...v0.192.0) (2026-12-03)
+
+### Documentation
+
+* **albums:** the `albums.delete()`, `albums.trash()`, `albums.restore()`, `albums.create()` and `albums.update()` docstrings describe the album trash rules under API behavior below, and `albums.assets_associations.remove()` now suggests moving an album to trash rather than deleting it. ([1faf646](https://github.com/gumnut-ai/photos-sdk-python/commit/1faf646672ed5ad9b651bd7417c0be92d072258d)), ([c574380](https://github.com/gumnut-ai/photos-sdk-python/commit/c574380dd3b3b095f30a5627ae221a195a31ca0e))
+
+### API behavior
+
+These come from the API, not this release, and apply to every SDK version:
+
+* `albums.delete()` now permanently deletes only an album that is already in trash, and only the library owner can call it. It raises `ConflictError` (409) for an album that is not in trash, so call `albums.trash()` first, and `PermissionDeniedError` (403) for a collaborator or viewer, or for an API key or OAuth token without permanent-delete permission. It still succeeds without a change if the album is already gone. Permanent deletion cannot be undone.
+* An album in trash no longer keeps its name reserved, as the 0.191.0 notes said. `albums.create()` and `albums.update()` ignore albums in trash, so creating an album with a name used only by an album in trash makes a new, separate album, and renaming to that name succeeds. `albums.restore()` raises `ConflictError` (409) if a live album now has the same name, ignoring case and surrounding whitespace; the album stays in trash, so rename the live album, then restore.
+
 ## [0.191.0](https://github.com/gumnut-ai/photos-sdk-python/compare/v0.190.0...v0.191.0) (2026-12-02)
 
 ### Features
