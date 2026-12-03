@@ -321,16 +321,16 @@ class AlbumsResource(SyncAPIResource):
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> DeletionResponse:
-        """Permanently deletes the album itself, in or out of trash.
+        """Permanently deletes an album that is in trash, with its asset links.
 
-        Assets that were in
-        the album remain in the library — only the album and its asset-links are
-        removed. To remove the album recoverably, move it to trash instead. To
-        soft-delete the underlying assets, move them to trash; to detach specific assets
-        from an album you keep, remove them from the album.
+        The assets
+        stay in the library. Only the library owner can do this, and it cannot be
+        undone. Returns 409 if the album is not in trash — move it to trash first.
+        Succeeds without a change if the album is already gone. Albums in trash are also
+        deleted after 90 days.
 
         Args:
-          album_id: Album ID (with `album_` prefix) of the album to delete.
+          album_id: Album ID (with `album_` prefix) of the album in trash to delete.
 
           extra_headers: Send extra headers
 
@@ -411,8 +411,9 @@ class AlbumsResource(SyncAPIResource):
         album already in trash changes nothing. An album in trash is permanently deleted
         after 90 days. While in trash, fetching it by ID returns it with `trashed_at`
         set, its name is free for another album, and it cannot be updated or have assets
-        added or removed. Restore the album to undo it. To trash its photos as well,
-        move the assets to trash.
+        added or removed. Restore the album to undo it. The library owner can
+        permanently delete an album in trash before the retention period ends. To trash
+        its photos as well, move the assets to trash.
 
         Args:
           album_id: Album ID (with `album_` prefix) of the album to trash.
@@ -723,16 +724,16 @@ class AsyncAlbumsResource(AsyncAPIResource):
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> DeletionResponse:
-        """Permanently deletes the album itself, in or out of trash.
+        """Permanently deletes an album that is in trash, with its asset links.
 
-        Assets that were in
-        the album remain in the library — only the album and its asset-links are
-        removed. To remove the album recoverably, move it to trash instead. To
-        soft-delete the underlying assets, move them to trash; to detach specific assets
-        from an album you keep, remove them from the album.
+        The assets
+        stay in the library. Only the library owner can do this, and it cannot be
+        undone. Returns 409 if the album is not in trash — move it to trash first.
+        Succeeds without a change if the album is already gone. Albums in trash are also
+        deleted after 90 days.
 
         Args:
-          album_id: Album ID (with `album_` prefix) of the album to delete.
+          album_id: Album ID (with `album_` prefix) of the album in trash to delete.
 
           extra_headers: Send extra headers
 
@@ -813,8 +814,9 @@ class AsyncAlbumsResource(AsyncAPIResource):
         album already in trash changes nothing. An album in trash is permanently deleted
         after 90 days. While in trash, fetching it by ID returns it with `trashed_at`
         set, its name is free for another album, and it cannot be updated or have assets
-        added or removed. Restore the album to undo it. To trash its photos as well,
-        move the assets to trash.
+        added or removed. Restore the album to undo it. The library owner can
+        permanently delete an album in trash before the retention period ends. To trash
+        its photos as well, move the assets to trash.
 
         Args:
           album_id: Album ID (with `album_` prefix) of the album to trash.
