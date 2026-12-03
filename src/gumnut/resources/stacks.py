@@ -108,19 +108,17 @@ class StacksResource(SyncAPIResource):
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> StackResponse:
-        """Adds one or more existing assets to the stack.
+        """Adds photos or videos to an existing stack in the same library.
 
-        An asset already in another stack
-        is reconciled exactly as when creating a stack. Ids already in this stack are
-        silently skipped.
+        Including
+        another stack's pinned cover (`primary_asset_id`) moves its whole stack,
+        including photos in Trash. Other selected photos move individually. If fewer
+        than 2 members remain in a source stack, counting items in Trash, any remaining
+        photo or video becomes ungrouped. The destination keeps its chosen cover and
+        skips existing members.
 
-        An add that changes membership marks the stack user-owned (`origin = user`),
-        which freezes it against burst re-detection; a request that changes nothing
-        leaves `origin` unchanged.
-
-        If a concurrent stack change invalidates the request mid-flight, it returns 409
-        and nothing is changed; retry the request unchanged, except where the 409
-        reports the target stack itself is gone, which is terminal.
+        If a concurrent edit causes a 409, the request moves nothing. Retry the same
+        request unless the destination stack is gone.
 
         Args:
           stack_id: Stack ID (with `asset_stack_` prefix) of the stack to add the assets to.
@@ -163,16 +161,13 @@ class StacksResource(SyncAPIResource):
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> StackResponse:
         """
-        Groups two or more existing assets into a new user-owned stack (`origin = user`)
-        for collapsed display. A user-owned stack is never re-segmented by burst
-        re-detection.
+        Creates a stack from at least two distinct photos or videos in the same library.
+        Including another stack's pinned cover (`primary_asset_id`) moves its whole
+        stack, including photos in Trash. Other selected photos move individually. If
+        fewer than 2 members remain in a source stack, counting items in Trash, any
+        remaining photo or video becomes ungrouped.
 
-        An asset already in another stack is repointed into the new one, folding that
-        stack in whole if it was its pinned cover; a stack left with fewer than 2
-        members dissolves. The photos themselves are untouched.
-
-        If a concurrent stack change invalidates the request mid-flight, it returns 409
-        and nothing is created; retry the request unchanged.
+        If a concurrent edit causes a 409, nothing is created. Retry the same request.
 
         Args:
           asset_ids: Asset IDs (with `asset_` prefix) to group into the new stack — at least 2
@@ -302,20 +297,11 @@ class StacksResource(SyncAPIResource):
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> DeletionResponse:
-        """Pulls one or more frames out of the stack.
+        """Takes the selected photos or videos out of a stack.
 
-        The assets themselves are untouched —
-        they remain in the library (and in any albums) and simply appear as individual
-        photos again. IDs that are not current members of the stack are silently
-        ignored.
-
-        If a removed frame was the pinned cover, the pin is cleared with no automatic
-        re-pick — clients choose their own display cover. A stack that survives the
-        removal is marked user-owned (`origin = user`) so burst re-detection honors the
-        edit; a removal that leaves fewer than 2 members dissolves the stack entirely,
-        returning its remaining frames to loose display too. Trashed frames still count
-        as members for that threshold (unlike `asset_count`, which excludes them), so a
-        stack can survive with `asset_count` below 2.
+        IDs outside the stack are
+        skipped. Removing its chosen cover clears that choice. If fewer than 2 members
+        remain, they become ungrouped. Photos in Trash count toward the minimum.
 
         Args:
           stack_id: Stack ID (with `asset_stack_` prefix) of the stack to pull frames out of.
@@ -353,11 +339,10 @@ class StacksResource(SyncAPIResource):
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> StackResponse:
-        """Fetches one stack's metadata by ID (pinned cover, live member count,
-        provenance).
+        """Fetches one stack's metadata by ID.
 
-        The response is metadata only and does not include the stack's
-        assets — to get its frames, list assets with `stack_id`.
+        To see its photos, list assets with
+        `stack_id`.
 
         Args:
           stack_id: Stack ID (with `asset_stack_` prefix) to fetch. Carried by the `stack_id` field
@@ -393,16 +378,10 @@ class StacksResource(SyncAPIResource):
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> StackResponse:
-        """
-        Pins one of the stack's own live members as its cover (`primary_asset_id`).
-        Setting a cover marks the stack as user-owned (`origin = user`), which freezes
-        it — membership included — against burst re-detection, so neither the chosen
-        cover nor the frame grouping is ever silently reverted by a later detection
-        pass.
+        """Chooses a photo or video in the stack as its cover.
 
-        `primary_asset_id` cannot be null: there is no manual clear-cover operation. A
-        pin clears automatically when the pinned frame is removed from the stack or
-        permanently deleted.
+        The chosen item must be
+        outside Trash. The choice clears if the item leaves the stack.
 
         Args:
           stack_id: Stack ID (with `asset_stack_` prefix) of the stack to pin a cover on.
@@ -506,19 +485,17 @@ class AsyncStacksResource(AsyncAPIResource):
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> StackResponse:
-        """Adds one or more existing assets to the stack.
+        """Adds photos or videos to an existing stack in the same library.
 
-        An asset already in another stack
-        is reconciled exactly as when creating a stack. Ids already in this stack are
-        silently skipped.
+        Including
+        another stack's pinned cover (`primary_asset_id`) moves its whole stack,
+        including photos in Trash. Other selected photos move individually. If fewer
+        than 2 members remain in a source stack, counting items in Trash, any remaining
+        photo or video becomes ungrouped. The destination keeps its chosen cover and
+        skips existing members.
 
-        An add that changes membership marks the stack user-owned (`origin = user`),
-        which freezes it against burst re-detection; a request that changes nothing
-        leaves `origin` unchanged.
-
-        If a concurrent stack change invalidates the request mid-flight, it returns 409
-        and nothing is changed; retry the request unchanged, except where the 409
-        reports the target stack itself is gone, which is terminal.
+        If a concurrent edit causes a 409, the request moves nothing. Retry the same
+        request unless the destination stack is gone.
 
         Args:
           stack_id: Stack ID (with `asset_stack_` prefix) of the stack to add the assets to.
@@ -561,16 +538,13 @@ class AsyncStacksResource(AsyncAPIResource):
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> StackResponse:
         """
-        Groups two or more existing assets into a new user-owned stack (`origin = user`)
-        for collapsed display. A user-owned stack is never re-segmented by burst
-        re-detection.
+        Creates a stack from at least two distinct photos or videos in the same library.
+        Including another stack's pinned cover (`primary_asset_id`) moves its whole
+        stack, including photos in Trash. Other selected photos move individually. If
+        fewer than 2 members remain in a source stack, counting items in Trash, any
+        remaining photo or video becomes ungrouped.
 
-        An asset already in another stack is repointed into the new one, folding that
-        stack in whole if it was its pinned cover; a stack left with fewer than 2
-        members dissolves. The photos themselves are untouched.
-
-        If a concurrent stack change invalidates the request mid-flight, it returns 409
-        and nothing is created; retry the request unchanged.
+        If a concurrent edit causes a 409, nothing is created. Retry the same request.
 
         Args:
           asset_ids: Asset IDs (with `asset_` prefix) to group into the new stack — at least 2
@@ -700,20 +674,11 @@ class AsyncStacksResource(AsyncAPIResource):
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> DeletionResponse:
-        """Pulls one or more frames out of the stack.
+        """Takes the selected photos or videos out of a stack.
 
-        The assets themselves are untouched —
-        they remain in the library (and in any albums) and simply appear as individual
-        photos again. IDs that are not current members of the stack are silently
-        ignored.
-
-        If a removed frame was the pinned cover, the pin is cleared with no automatic
-        re-pick — clients choose their own display cover. A stack that survives the
-        removal is marked user-owned (`origin = user`) so burst re-detection honors the
-        edit; a removal that leaves fewer than 2 members dissolves the stack entirely,
-        returning its remaining frames to loose display too. Trashed frames still count
-        as members for that threshold (unlike `asset_count`, which excludes them), so a
-        stack can survive with `asset_count` below 2.
+        IDs outside the stack are
+        skipped. Removing its chosen cover clears that choice. If fewer than 2 members
+        remain, they become ungrouped. Photos in Trash count toward the minimum.
 
         Args:
           stack_id: Stack ID (with `asset_stack_` prefix) of the stack to pull frames out of.
@@ -753,11 +718,10 @@ class AsyncStacksResource(AsyncAPIResource):
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> StackResponse:
-        """Fetches one stack's metadata by ID (pinned cover, live member count,
-        provenance).
+        """Fetches one stack's metadata by ID.
 
-        The response is metadata only and does not include the stack's
-        assets — to get its frames, list assets with `stack_id`.
+        To see its photos, list assets with
+        `stack_id`.
 
         Args:
           stack_id: Stack ID (with `asset_stack_` prefix) to fetch. Carried by the `stack_id` field
@@ -793,16 +757,10 @@ class AsyncStacksResource(AsyncAPIResource):
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> StackResponse:
-        """
-        Pins one of the stack's own live members as its cover (`primary_asset_id`).
-        Setting a cover marks the stack as user-owned (`origin = user`), which freezes
-        it — membership included — against burst re-detection, so neither the chosen
-        cover nor the frame grouping is ever silently reverted by a later detection
-        pass.
+        """Chooses a photo or video in the stack as its cover.
 
-        `primary_asset_id` cannot be null: there is no manual clear-cover operation. A
-        pin clears automatically when the pinned frame is removed from the stack or
-        permanently deleted.
+        The chosen item must be
+        outside Trash. The choice clears if the item leaves the stack.
 
         Args:
           stack_id: Stack ID (with `asset_stack_` prefix) of the stack to pin a cover on.
