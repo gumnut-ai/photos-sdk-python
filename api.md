@@ -314,13 +314,13 @@ Types:
 ```python
 from gumnut.types import (
     StackResponse,
+    StackRemoveAssetsResponse,
     StackCreateStackResponse,
     StackListStacksResponse,
     StackRetrieveStackResponse,
     StackSetCoverResponse,
     StackAddAssetsToStackResponse,
     StackDeleteResponse,
-    StackRemoveAssetsResponse,
 )
 ```
 
@@ -330,7 +330,7 @@ Methods:
 - <code title="post /api/stacks/{stack_id}/assets">client.stacks.<a href="./src/gumnut/resources/stacks.py">add_assets_to_stack</a>(stack_id, \*\*<a href="src/gumnut/types/stack_add_assets_to_stack_params.py">params</a>) -> <a href="./src/gumnut/types/stack_response.py">StackResponse</a></code>
 - <code title="post /api/stacks">client.stacks.<a href="./src/gumnut/resources/stacks.py">create_stack</a>(\*\*<a href="src/gumnut/types/stack_create_stack_params.py">params</a>) -> <a href="./src/gumnut/types/stack_response.py">StackResponse</a></code>
 - <code title="get /api/stacks">client.stacks.<a href="./src/gumnut/resources/stacks.py">list_stacks</a>(\*\*<a href="src/gumnut/types/stack_list_stacks_params.py">params</a>) -> <a href="./src/gumnut/types/stack_response.py">SyncCursorPage[StackResponse]</a></code>
-- <code title="delete /api/stacks/{stack_id}/assets">client.stacks.<a href="./src/gumnut/resources/stacks.py">remove_assets</a>(stack_id, \*\*<a href="src/gumnut/types/stack_remove_assets_params.py">params</a>) -> <a href="./src/gumnut/types/shared/deletion_response.py">DeletionResponse</a></code>
+- <code title="delete /api/stacks/{stack_id}/assets">client.stacks.<a href="./src/gumnut/resources/stacks.py">remove_assets</a>(stack_id, \*\*<a href="src/gumnut/types/stack_remove_assets_params.py">params</a>) -> <a href="./src/gumnut/types/stack_remove_assets_response.py">StackRemoveAssetsResponse</a></code>
 - <code title="get /api/stacks/{stack_id}">client.stacks.<a href="./src/gumnut/resources/stacks.py">retrieve_stack</a>(stack_id) -> <a href="./src/gumnut/types/stack_response.py">StackResponse</a></code>
 - <code title="patch /api/stacks/{stack_id}">client.stacks.<a href="./src/gumnut/resources/stacks.py">set_cover</a>(stack_id, \*\*<a href="src/gumnut/types/stack_set_cover_params.py">params</a>) -> <a href="./src/gumnut/types/stack_response.py">StackResponse</a></code>
 

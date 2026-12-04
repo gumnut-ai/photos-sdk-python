@@ -28,6 +28,7 @@ from ..pagination import SyncCursorPage, AsyncCursorPage
 from .._base_client import AsyncPaginator, make_request_options
 from ..types.stack_response import StackResponse
 from ..types.shared.deletion_response import DeletionResponse
+from ..types.stack_remove_assets_response import StackRemoveAssetsResponse
 
 __all__ = ["StacksResource", "AsyncStacksResource"]
 
@@ -296,12 +297,13 @@ class StacksResource(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
-    ) -> DeletionResponse:
+    ) -> StackRemoveAssetsResponse:
         """Takes the selected photos or videos out of a stack.
 
         IDs outside the stack are
-        skipped. Removing its chosen cover clears that choice. If fewer than 2 members
-        remain, they become ungrouped. Photos in Trash count toward the minimum.
+        skipped and returned as `not_in_stack_assets`. Removing its chosen cover clears
+        that choice. If fewer than 2 members remain, they become ungrouped. Photos in
+        Trash count toward the minimum.
 
         Args:
           stack_id: Stack ID (with `asset_stack_` prefix) of the stack to pull frames out of.
@@ -325,7 +327,7 @@ class StacksResource(SyncAPIResource):
             options=make_request_options(
                 extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
             ),
-            cast_to=DeletionResponse,
+            cast_to=StackRemoveAssetsResponse,
         )
 
     def retrieve_stack(
@@ -673,12 +675,13 @@ class AsyncStacksResource(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
-    ) -> DeletionResponse:
+    ) -> StackRemoveAssetsResponse:
         """Takes the selected photos or videos out of a stack.
 
         IDs outside the stack are
-        skipped. Removing its chosen cover clears that choice. If fewer than 2 members
-        remain, they become ungrouped. Photos in Trash count toward the minimum.
+        skipped and returned as `not_in_stack_assets`. Removing its chosen cover clears
+        that choice. If fewer than 2 members remain, they become ungrouped. Photos in
+        Trash count toward the minimum.
 
         Args:
           stack_id: Stack ID (with `asset_stack_` prefix) of the stack to pull frames out of.
@@ -704,7 +707,7 @@ class AsyncStacksResource(AsyncAPIResource):
             options=make_request_options(
                 extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
             ),
-            cast_to=DeletionResponse,
+            cast_to=StackRemoveAssetsResponse,
         )
 
     async def retrieve_stack(

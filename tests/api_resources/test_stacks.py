@@ -11,6 +11,7 @@ from gumnut import Gumnut, AsyncGumnut
 from tests.utils import assert_matches_type
 from gumnut.types import (
     StackResponse,
+    StackRemoveAssetsResponse,
 )
 from gumnut.pagination import SyncCursorPage, AsyncCursorPage
 from gumnut.types.shared import DeletionResponse
@@ -185,7 +186,7 @@ class TestStacks:
             stack_id="stack_id",
             asset_ids=["string"],
         )
-        assert_matches_type(DeletionResponse, stack, path=["response"])
+        assert_matches_type(StackRemoveAssetsResponse, stack, path=["response"])
 
     @parametrize
     def test_raw_response_remove_assets(self, client: Gumnut) -> None:
@@ -197,7 +198,7 @@ class TestStacks:
         assert response.is_closed is True
         assert response.http_request.headers.get("X-Gumnut-Lang") == "python"
         stack = response.parse()
-        assert_matches_type(DeletionResponse, stack, path=["response"])
+        assert_matches_type(StackRemoveAssetsResponse, stack, path=["response"])
 
     @parametrize
     def test_streaming_response_remove_assets(self, client: Gumnut) -> None:
@@ -209,7 +210,7 @@ class TestStacks:
             assert response.http_request.headers.get("X-Gumnut-Lang") == "python"
 
             stack = response.parse()
-            assert_matches_type(DeletionResponse, stack, path=["response"])
+            assert_matches_type(StackRemoveAssetsResponse, stack, path=["response"])
 
         assert cast(Any, response.is_closed) is True
 
@@ -471,7 +472,7 @@ class TestAsyncStacks:
             stack_id="stack_id",
             asset_ids=["string"],
         )
-        assert_matches_type(DeletionResponse, stack, path=["response"])
+        assert_matches_type(StackRemoveAssetsResponse, stack, path=["response"])
 
     @parametrize
     async def test_raw_response_remove_assets(self, async_client: AsyncGumnut) -> None:
@@ -483,7 +484,7 @@ class TestAsyncStacks:
         assert response.is_closed is True
         assert response.http_request.headers.get("X-Gumnut-Lang") == "python"
         stack = await response.parse()
-        assert_matches_type(DeletionResponse, stack, path=["response"])
+        assert_matches_type(StackRemoveAssetsResponse, stack, path=["response"])
 
     @parametrize
     async def test_streaming_response_remove_assets(self, async_client: AsyncGumnut) -> None:
@@ -495,7 +496,7 @@ class TestAsyncStacks:
             assert response.http_request.headers.get("X-Gumnut-Lang") == "python"
 
             stack = await response.parse()
-            assert_matches_type(DeletionResponse, stack, path=["response"])
+            assert_matches_type(StackRemoveAssetsResponse, stack, path=["response"])
 
         assert cast(Any, response.is_closed) is True
 
