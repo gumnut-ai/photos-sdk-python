@@ -2,10 +2,13 @@
 
 ## [0.194.0](https://github.com/gumnut-ai/photos-sdk-python/compare/v0.193.0...v0.194.0) (2026-12-04)
 
-
 ### Features
 
-* **api:** api update ([68c8bac](https://github.com/gumnut-ai/photos-sdk-python/commit/68c8bac379e4843c2968d10e2ead4adbde897ca9))
+* **album-assets:** `album_assets.list()` takes a new optional `asset_state` keyword argument, `live` or `all`. It is typed `Literal["live", "all"]` on both the sync and async clients. The default, `live`, behaves as before and leaves out memberships of photos in the trash. `all` also returns memberships of photos in the trash. Memberships of albums in the trash are never returned, whichever value you pass. Fetching one membership by ID still reports not found when its photo is in the trash, so a row returned by `all` can be not found when fetched by ID. A server that predates the option ignores it and returns only live memberships, so use it against an up-to-date API. ([68c8bac](https://github.com/gumnut-ai/photos-sdk-python/commit/68c8bac379e4843c2968d10e2ead4adbde897ca9))
+
+### Documentation
+
+* **events:** the `events.list()` docstring now says that a client which keeps a trashed photo's memberships and hides them can read memberships with `asset_state=all` instead of re-reading them on `asset_trashed` and `asset_restored`, and that the same read after `album_restored` also returns memberships of photos still in the trash. The behavior itself is unchanged. ([68c8bac](https://github.com/gumnut-ai/photos-sdk-python/commit/68c8bac379e4843c2968d10e2ead4adbde897ca9))
 
 ## [0.193.0](https://github.com/gumnut-ai/photos-sdk-python/compare/v0.192.0...v0.193.0) (2026-12-04)
 
