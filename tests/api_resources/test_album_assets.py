@@ -28,6 +28,7 @@ class TestAlbumAssets:
         album_asset = client.album_assets.list(
             album_id="album_id",
             asset_id="asset_id",
+            asset_state="live",
             ids=["string", "string"],
             library_id="library_id",
             limit=1,
@@ -109,6 +110,7 @@ class TestAsyncAlbumAssets:
         album_asset = await async_client.album_assets.list(
             album_id="album_id",
             asset_id="asset_id",
+            asset_state="live",
             ids=["string", "string"],
             library_id="library_id",
             limit=1,

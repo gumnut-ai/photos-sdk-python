@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from typing import Optional
+from typing_extensions import Literal
 
 import httpx
 
@@ -51,6 +52,7 @@ class AlbumAssetsResource(SyncAPIResource):
         *,
         album_id: Optional[str] | Omit = omit,
         asset_id: Optional[str] | Omit = omit,
+        asset_state: Literal["live", "all"] | Omit = omit,
         ids: Optional[SequenceNotStr[str]] | Omit = omit,
         library_id: Optional[str] | Omit = omit,
         limit: int | Omit = omit,
@@ -84,6 +86,10 @@ class AlbumAssetsResource(SyncAPIResource):
               this asset', but returns link records; listing albums with `asset_id` returns
               the album metadata directly.
 
+          asset_state: Which link records to return by their asset's trash state: `live` (default)
+              leaves out assets in trash, and `all` also returns link records of assets in
+              trash. Link records of albums in trash are never returned.
+
           ids: Look up specific album-asset link records by ID (max 200). The ID has the
               `album_asset_` prefix. Accepts multiple `ids=` query params or a single
               comma-delimited value (e.g., `ids=album_asset_1,album_asset_2`).
@@ -116,6 +122,7 @@ class AlbumAssetsResource(SyncAPIResource):
                     {
                         "album_id": album_id,
                         "asset_id": asset_id,
+                        "asset_state": asset_state,
                         "ids": ids,
                         "library_id": library_id,
                         "limit": limit,
@@ -192,6 +199,7 @@ class AsyncAlbumAssetsResource(AsyncAPIResource):
         *,
         album_id: Optional[str] | Omit = omit,
         asset_id: Optional[str] | Omit = omit,
+        asset_state: Literal["live", "all"] | Omit = omit,
         ids: Optional[SequenceNotStr[str]] | Omit = omit,
         library_id: Optional[str] | Omit = omit,
         limit: int | Omit = omit,
@@ -225,6 +233,10 @@ class AsyncAlbumAssetsResource(AsyncAPIResource):
               this asset', but returns link records; listing albums with `asset_id` returns
               the album metadata directly.
 
+          asset_state: Which link records to return by their asset's trash state: `live` (default)
+              leaves out assets in trash, and `all` also returns link records of assets in
+              trash. Link records of albums in trash are never returned.
+
           ids: Look up specific album-asset link records by ID (max 200). The ID has the
               `album_asset_` prefix. Accepts multiple `ids=` query params or a single
               comma-delimited value (e.g., `ids=album_asset_1,album_asset_2`).
@@ -257,6 +269,7 @@ class AsyncAlbumAssetsResource(AsyncAPIResource):
                     {
                         "album_id": album_id,
                         "asset_id": asset_id,
+                        "asset_state": asset_state,
                         "ids": ids,
                         "library_id": library_id,
                         "limit": limit,

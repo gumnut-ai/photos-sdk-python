@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from typing import Optional
-from typing_extensions import TypedDict
+from typing_extensions import Literal, TypedDict
 
 from .._types import SequenceNotStr
 
@@ -23,6 +23,13 @@ class AlbumAssetListParams(TypedDict, total=False):
 
     Equivalent to 'which albums contain this asset', but returns link records;
     listing albums with `asset_id` returns the album metadata directly.
+    """
+
+    asset_state: Literal["live", "all"]
+    """
+    Which link records to return by their asset's trash state: `live` (default)
+    leaves out assets in trash, and `all` also returns link records of assets in
+    trash. Link records of albums in trash are never returned.
     """
 
     ids: Optional[SequenceNotStr[str]]
