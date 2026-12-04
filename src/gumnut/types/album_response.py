@@ -16,7 +16,7 @@ class AlbumResponse(BaseModel):
     """Unique album identifier with 'album\\__' prefix"""
 
     asset_count: int
-    """Total number of assets in this album"""
+    """Number of live assets in this album. Excludes assets in trash."""
 
     created_at: datetime
     """When this album was created"""
