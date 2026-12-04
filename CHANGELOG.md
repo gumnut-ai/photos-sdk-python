@@ -1,5 +1,15 @@
 # Changelog
 
+## [0.193.0](https://github.com/gumnut-ai/photos-sdk-python/compare/v0.192.0...v0.193.0) (2026-12-04)
+
+### ⚠ BREAKING CHANGES
+
+* **stacks:** `stacks.remove_assets()` now reports which assets it removed. It returns a `StackRemoveAssetsResponse` with two lists of asset IDs instead of an empty `DeletionResponse`. `removed_assets` lists the IDs this call took out of the stack. `not_in_stack_assets` lists every other requested ID: IDs that were never in the stack, IDs another request removed first, and IDs an earlier attempt removed before the SDK retried the call. These are not errors. Each distinct requested ID appears in exactly one list, in no guaranteed order. A removal that leaves fewer than 2 members still ungroups the rest, but only requested IDs are listed; once a stack is gone, a later call raises `NotFoundError`. To undo a removal, re-add only `removed_assets`. `StackRemoveAssetsResponse` is no longer an alias of `DeletionResponse`, so `isinstance(result, DeletionResponse)` is now `False` and type checkers reject annotating the result as `DeletionResponse`; use `StackRemoveAssetsResponse` instead. ([7a22500](https://github.com/gumnut-ai/photos-sdk-python/commit/7a225001ef60867036dc793c722d0cbabd819724))
+
+### Documentation
+
+* **stacks:** the `stacks` method docstrings describe stack behavior in plainer terms, such as how `create_stack()` and `add_assets_to_stack()` move a whole stack when you include its chosen cover. The behavior itself is unchanged. ([839c7a1](https://github.com/gumnut-ai/photos-sdk-python/commit/839c7a185e45bac3941ecb2a775ab8ed73c584c6))
+
 ## [0.192.0](https://github.com/gumnut-ai/photos-sdk-python/compare/v0.191.0...v0.192.0) (2026-12-03)
 
 ### Documentation
