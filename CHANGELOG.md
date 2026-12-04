@@ -1,5 +1,14 @@
 # Changelog
 
+## [0.193.0](https://github.com/gumnut-ai/photos-sdk-python/compare/v0.192.0...v0.193.0) (2026-12-04)
+
+
+### Features
+
+* **api:** api update ([7a22500](https://github.com/gumnut-ai/photos-sdk-python/commit/7a225001ef60867036dc793c722d0cbabd819724))
+* **api:** api update ([839c7a1](https://github.com/gumnut-ai/photos-sdk-python/commit/839c7a185e45bac3941ecb2a775ab8ed73c584c6))
+* **api:** type the stack asset removal response ([7a22500](https://github.com/gumnut-ai/photos-sdk-python/commit/7a225001ef60867036dc793c722d0cbabd819724))
+
 ## [0.192.0](https://github.com/gumnut-ai/photos-sdk-python/compare/v0.191.0...v0.192.0) (2026-12-03)
 
 ### Documentation
