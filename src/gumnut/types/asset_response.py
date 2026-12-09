@@ -81,6 +81,16 @@ class AssetResponse(BaseModel):
     requested but the asset has none.
     """
 
+    contributor_id: Optional[str] = None
+    """
+    ID of the user who uploaded this asset, or `null` when no uploader is recorded:
+    the asset predates upload attribution, or the uploader's user record was
+    removed. A deleted account is deactivated and keeps its ID. Resolve display
+    names with the library's contributor list; an ID with no entry there (a
+    deactivated account, or one with no live uploads in that scope) has no display
+    name to show.
+    """
+
     description: Optional[str] = None
     """AI-generated description of the asset's content, quality, and composition.
 

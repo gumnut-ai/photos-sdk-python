@@ -272,6 +272,7 @@ class AssetsResource(SyncAPIResource):
         album_id: Optional[str] | Omit = omit,
         bbox: Optional[str] | Omit = omit,
         center: Optional[str] | Omit = omit,
+        contributor_ids: Optional[SequenceNotStr[str]] | Omit = omit,
         ids: Optional[SequenceNotStr[str]] | Omit = omit,
         include: Optional[SequenceNotStr[str]] | Omit = omit,
         library_id: Optional[str] | Omit = omit,
@@ -297,14 +298,15 @@ class AssetsResource(SyncAPIResource):
         """
         Returns a paginated list of assets ordered by local capture time (or trash time
         for trashed assets), newest first by default, optionally filtered by album,
-        person, rating, media type, date range, geographic area, or asset ID.
+        person, contributor, rating, media type, date range, geographic area, or asset
+        ID.
 
         **Location filtering is by coordinate:** pass a radius (`center` + `radius`) or
         a bounding box (`bbox`) to restrict results to a geographic area. The two modes
         are mutually exclusive. To count geotagged assets in each area of a map viewport
         rather than list them, cluster assets by map location instead.
 
-        Album and person filters compose using AND.
+        Album, person, and contributor filters compose using AND.
 
         Does not filter by image content, place name, or caption text; search assets for
         those. To fetch specific known assets, pass their IDs as `ids`.
@@ -333,6 +335,12 @@ class AssetsResource(SyncAPIResource):
           center: Center point of a radius location filter: two comma-separated decimal-degree
               numbers `longitude,latitude`, e.g. `-77.05,38.95`. Supply with `radius`.
               Mutually exclusive with `bbox`.
+
+          contributor_ids: Return only assets uploaded by any of these users (a union: each asset has one
+              uploader). Pass an asset's `contributor_id`, or the `id` of an entry in the
+              library's contributor list; an ID that matches no contributor adds no assets.
+              Accepts up to 200 IDs, as repeated `contributor_ids` values or comma-delimited
+              in one value.
 
           ids: Look up specific assets by ID (max 200; each ID has the `asset_` prefix).
               Accepts multiple `ids=` query params or a single comma-delimited value (e.g.,
@@ -435,6 +443,7 @@ class AssetsResource(SyncAPIResource):
                         "album_id": album_id,
                         "bbox": bbox,
                         "center": center,
+                        "contributor_ids": contributor_ids,
                         "ids": ids,
                         "include": include,
                         "library_id": library_id,
@@ -609,6 +618,7 @@ class AssetsResource(SyncAPIResource):
         cell_size: float,
         album_filter: Literal["all", "in_album", "not_in_album"] | Omit = omit,
         album_id: Optional[str] | Omit = omit,
+        contributor_ids: Optional[SequenceNotStr[str]] | Omit = omit,
         library_id: Optional[str] | Omit = omit,
         local_datetime_after: Union[str, datetime, None] | Omit = omit,
         local_datetime_before: Union[str, datetime, None] | Omit = omit,
@@ -633,8 +643,8 @@ class AssetsResource(SyncAPIResource):
         The result is a single un-paginated list capped at 1000 cells; a viewport that
         is too dense at the given `cell_size` returns 422 (coarsen `cell_size` or zoom
         in). To list the individual assets behind a cell, list assets with a tighter
-        bounding box and the same filters. Album and person filters compose using AND.
-        Rating and media type can further restrict the cluster.
+        bounding box and the same filters. Album, person, and contributor filters
+        compose using AND. Rating and media type can further restrict the cluster.
 
         Args:
           bbox: Bounding-box (map viewport) location filter: four comma-separated decimal-degree
@@ -656,6 +666,12 @@ class AssetsResource(SyncAPIResource):
               with `album_id` is contradictory and returns 422. Defaults to `all`.
 
           album_id: Return only assets in this album — the album's `album_` ID, not its name.
+
+          contributor_ids: Return only assets uploaded by any of these users (a union: each asset has one
+              uploader). Pass an asset's `contributor_id`, or the `id` of an entry in the
+              library's contributor list; an ID that matches no contributor adds no assets.
+              Accepts up to 200 IDs, as repeated `contributor_ids` values or comma-delimited
+              in one value.
 
           library_id: Library to cluster assets from. Optional if the user has a single live
               (non-trashed) library; required when they have multiple.
@@ -715,6 +731,7 @@ class AssetsResource(SyncAPIResource):
                         "cell_size": cell_size,
                         "album_filter": album_filter,
                         "album_id": album_id,
+                        "contributor_ids": contributor_ids,
                         "library_id": library_id,
                         "local_datetime_after": local_datetime_after,
                         "local_datetime_before": local_datetime_before,
@@ -737,6 +754,7 @@ class AssetsResource(SyncAPIResource):
         album_id: Optional[str] | Omit = omit,
         bbox: Optional[str] | Omit = omit,
         center: Optional[str] | Omit = omit,
+        contributor_ids: Optional[SequenceNotStr[str]] | Omit = omit,
         group_by: Literal["day", "week", "month", "year"] | Omit = omit,
         library_id: Optional[str] | Omit = omit,
         limit: int | Omit = omit,
@@ -761,8 +779,8 @@ class AssetsResource(SyncAPIResource):
         Counts assets bucketed by time period, to summarize a library (or a filtered
         slice) without paging through the full timeline. Returns one row per bucket,
         newest-first by default or oldest-first when `order=asc`, with optional
-        filtering by album, album membership, people, rating, media type, date range,
-        location, or trash state.
+        filtering by album, album membership, people, contributor, rating, media type,
+        date range, location, or trash state.
 
         To list the assets within a bucket, list assets with the same filters and a
         `local_datetime_after` / `local_datetime_before` window matching the bucket.
@@ -793,6 +811,12 @@ class AssetsResource(SyncAPIResource):
           center: Center point of a radius location filter: two comma-separated decimal-degree
               numbers `longitude,latitude`, e.g. `-77.05,38.95`. Supply with `radius`.
               Mutually exclusive with `bbox`.
+
+          contributor_ids: Return only assets uploaded by any of these users (a union: each asset has one
+              uploader). Pass an asset's `contributor_id`, or the `id` of an entry in the
+              library's contributor list; an ID that matches no contributor adds no assets.
+              Accepts up to 200 IDs, as repeated `contributor_ids` values or comma-delimited
+              in one value.
 
           group_by: Calendar period to use for each count bucket.
 
@@ -864,6 +888,7 @@ class AssetsResource(SyncAPIResource):
                         "album_id": album_id,
                         "bbox": bbox,
                         "center": center,
+                        "contributor_ids": contributor_ids,
                         "group_by": group_by,
                         "library_id": library_id,
                         "limit": limit,
@@ -1433,6 +1458,7 @@ class AsyncAssetsResource(AsyncAPIResource):
         album_id: Optional[str] | Omit = omit,
         bbox: Optional[str] | Omit = omit,
         center: Optional[str] | Omit = omit,
+        contributor_ids: Optional[SequenceNotStr[str]] | Omit = omit,
         ids: Optional[SequenceNotStr[str]] | Omit = omit,
         include: Optional[SequenceNotStr[str]] | Omit = omit,
         library_id: Optional[str] | Omit = omit,
@@ -1458,14 +1484,15 @@ class AsyncAssetsResource(AsyncAPIResource):
         """
         Returns a paginated list of assets ordered by local capture time (or trash time
         for trashed assets), newest first by default, optionally filtered by album,
-        person, rating, media type, date range, geographic area, or asset ID.
+        person, contributor, rating, media type, date range, geographic area, or asset
+        ID.
 
         **Location filtering is by coordinate:** pass a radius (`center` + `radius`) or
         a bounding box (`bbox`) to restrict results to a geographic area. The two modes
         are mutually exclusive. To count geotagged assets in each area of a map viewport
         rather than list them, cluster assets by map location instead.
 
-        Album and person filters compose using AND.
+        Album, person, and contributor filters compose using AND.
 
         Does not filter by image content, place name, or caption text; search assets for
         those. To fetch specific known assets, pass their IDs as `ids`.
@@ -1494,6 +1521,12 @@ class AsyncAssetsResource(AsyncAPIResource):
           center: Center point of a radius location filter: two comma-separated decimal-degree
               numbers `longitude,latitude`, e.g. `-77.05,38.95`. Supply with `radius`.
               Mutually exclusive with `bbox`.
+
+          contributor_ids: Return only assets uploaded by any of these users (a union: each asset has one
+              uploader). Pass an asset's `contributor_id`, or the `id` of an entry in the
+              library's contributor list; an ID that matches no contributor adds no assets.
+              Accepts up to 200 IDs, as repeated `contributor_ids` values or comma-delimited
+              in one value.
 
           ids: Look up specific assets by ID (max 200; each ID has the `asset_` prefix).
               Accepts multiple `ids=` query params or a single comma-delimited value (e.g.,
@@ -1596,6 +1629,7 @@ class AsyncAssetsResource(AsyncAPIResource):
                         "album_id": album_id,
                         "bbox": bbox,
                         "center": center,
+                        "contributor_ids": contributor_ids,
                         "ids": ids,
                         "include": include,
                         "library_id": library_id,
@@ -1772,6 +1806,7 @@ class AsyncAssetsResource(AsyncAPIResource):
         cell_size: float,
         album_filter: Literal["all", "in_album", "not_in_album"] | Omit = omit,
         album_id: Optional[str] | Omit = omit,
+        contributor_ids: Optional[SequenceNotStr[str]] | Omit = omit,
         library_id: Optional[str] | Omit = omit,
         local_datetime_after: Union[str, datetime, None] | Omit = omit,
         local_datetime_before: Union[str, datetime, None] | Omit = omit,
@@ -1796,8 +1831,8 @@ class AsyncAssetsResource(AsyncAPIResource):
         The result is a single un-paginated list capped at 1000 cells; a viewport that
         is too dense at the given `cell_size` returns 422 (coarsen `cell_size` or zoom
         in). To list the individual assets behind a cell, list assets with a tighter
-        bounding box and the same filters. Album and person filters compose using AND.
-        Rating and media type can further restrict the cluster.
+        bounding box and the same filters. Album, person, and contributor filters
+        compose using AND. Rating and media type can further restrict the cluster.
 
         Args:
           bbox: Bounding-box (map viewport) location filter: four comma-separated decimal-degree
@@ -1819,6 +1854,12 @@ class AsyncAssetsResource(AsyncAPIResource):
               with `album_id` is contradictory and returns 422. Defaults to `all`.
 
           album_id: Return only assets in this album — the album's `album_` ID, not its name.
+
+          contributor_ids: Return only assets uploaded by any of these users (a union: each asset has one
+              uploader). Pass an asset's `contributor_id`, or the `id` of an entry in the
+              library's contributor list; an ID that matches no contributor adds no assets.
+              Accepts up to 200 IDs, as repeated `contributor_ids` values or comma-delimited
+              in one value.
 
           library_id: Library to cluster assets from. Optional if the user has a single live
               (non-trashed) library; required when they have multiple.
@@ -1878,6 +1919,7 @@ class AsyncAssetsResource(AsyncAPIResource):
                         "cell_size": cell_size,
                         "album_filter": album_filter,
                         "album_id": album_id,
+                        "contributor_ids": contributor_ids,
                         "library_id": library_id,
                         "local_datetime_after": local_datetime_after,
                         "local_datetime_before": local_datetime_before,
@@ -1900,6 +1942,7 @@ class AsyncAssetsResource(AsyncAPIResource):
         album_id: Optional[str] | Omit = omit,
         bbox: Optional[str] | Omit = omit,
         center: Optional[str] | Omit = omit,
+        contributor_ids: Optional[SequenceNotStr[str]] | Omit = omit,
         group_by: Literal["day", "week", "month", "year"] | Omit = omit,
         library_id: Optional[str] | Omit = omit,
         limit: int | Omit = omit,
@@ -1924,8 +1967,8 @@ class AsyncAssetsResource(AsyncAPIResource):
         Counts assets bucketed by time period, to summarize a library (or a filtered
         slice) without paging through the full timeline. Returns one row per bucket,
         newest-first by default or oldest-first when `order=asc`, with optional
-        filtering by album, album membership, people, rating, media type, date range,
-        location, or trash state.
+        filtering by album, album membership, people, contributor, rating, media type,
+        date range, location, or trash state.
 
         To list the assets within a bucket, list assets with the same filters and a
         `local_datetime_after` / `local_datetime_before` window matching the bucket.
@@ -1956,6 +1999,12 @@ class AsyncAssetsResource(AsyncAPIResource):
           center: Center point of a radius location filter: two comma-separated decimal-degree
               numbers `longitude,latitude`, e.g. `-77.05,38.95`. Supply with `radius`.
               Mutually exclusive with `bbox`.
+
+          contributor_ids: Return only assets uploaded by any of these users (a union: each asset has one
+              uploader). Pass an asset's `contributor_id`, or the `id` of an entry in the
+              library's contributor list; an ID that matches no contributor adds no assets.
+              Accepts up to 200 IDs, as repeated `contributor_ids` values or comma-delimited
+              in one value.
 
           group_by: Calendar period to use for each count bucket.
 
@@ -2027,6 +2076,7 @@ class AsyncAssetsResource(AsyncAPIResource):
                         "album_id": album_id,
                         "bbox": bbox,
                         "center": center,
+                        "contributor_ids": contributor_ids,
                         "group_by": group_by,
                         "library_id": library_id,
                         "limit": limit,

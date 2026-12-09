@@ -57,6 +57,7 @@ class SearchResource(SyncAPIResource):
         asset_id: Optional[str] | Omit = omit,
         bbox: Optional[str] | Omit = omit,
         center: Optional[str] | Omit = omit,
+        contributor_ids: Optional[SequenceNotStr[str]] | Omit = omit,
         include: Optional[SequenceNotStr[str]] | Omit = omit,
         library_id: Optional[str] | Omit = omit,
         limit: int | Omit = omit,
@@ -81,12 +82,12 @@ class SearchResource(SyncAPIResource):
         structured filters. To browse by structured filters without search text or an
         image, list assets instead.
 
-        Typed filters narrow results by album, person, rating, media type, date, or
-        location. There is no typed camera or place-name filter — those terms go in the
-        free-text `query`, which matches metadata text as well as what's visible in the
-        photo. Indexed videos can match visible content in their stored display frame,
-        as well as text (file name, metadata, and person or album names). Search does
-        not analyze audio, motion, or the full clip.
+        Typed filters narrow results by album, person, contributor, rating, media type,
+        date, or location. There is no typed camera or place-name filter — those terms
+        go in the free-text `query`, which matches metadata text as well as what's
+        visible in the photo. Indexed videos can match visible content in their stored
+        display frame, as well as text (file name, metadata, and person or album names).
+        Search does not analyze audio, motion, or the full clip.
 
         **Location filtering is by coordinate,** in two mutually-exclusive modes: a
         radius (`center` + `radius`) or a bounding box (`bbox`).
@@ -119,6 +120,12 @@ class SearchResource(SyncAPIResource):
           center: Center point of a radius location filter: two comma-separated decimal-degree
               numbers `longitude,latitude`, e.g. `-77.05,38.95`. Supply with `radius`.
               Mutually exclusive with `bbox`.
+
+          contributor_ids: Return only assets uploaded by any of these users (a union: each asset has one
+              uploader). Pass an asset's `contributor_id`, or the `id` of an entry in the
+              library's contributor list; an ID that matches no contributor adds no assets.
+              Accepts up to 200 IDs, as repeated `contributor_ids` values or comma-delimited
+              in one value.
 
           include: Opt-in expansion fields. Supported values: `metadata` (camera/EXIF/GPS and
               location names), `faces`, `bodies` (people found without a face record),
@@ -211,6 +218,7 @@ class SearchResource(SyncAPIResource):
                         "asset_id": asset_id,
                         "bbox": bbox,
                         "center": center,
+                        "contributor_ids": contributor_ids,
                         "include": include,
                         "library_id": library_id,
                         "limit": limit,
@@ -238,6 +246,7 @@ class SearchResource(SyncAPIResource):
         asset_id: Optional[str] | Omit = omit,
         bbox: Optional[str] | Omit = omit,
         center: Optional[str] | Omit = omit,
+        contributor_ids: Optional[SequenceNotStr[str]] | Omit = omit,
         image: Optional[FileTypes] | Omit = omit,
         library_id: Optional[str] | Omit = omit,
         limit: int | Omit = omit,
@@ -306,6 +315,12 @@ class SearchResource(SyncAPIResource):
           center: Center point of a radius location filter: two comma-separated decimal-degree
               numbers `longitude,latitude`, e.g. `-77.05,38.95`. Supply with `radius`.
               Mutually exclusive with `bbox`.
+
+          contributor_ids: Return only assets uploaded by any of these users (a union: each asset has one
+              uploader). Pass an asset's `contributor_id`, or the `id` of an entry in the
+              library's contributor list; an ID that matches no contributor adds no assets.
+              Accepts up to 200 IDs, as repeated `contributor_ids` values or comma-delimited
+              in one value.
 
           image: Image to search by; finds visually similar photos. When `query` is also
               provided, both the text and the image count toward relevance. At most 25 MiB.
@@ -379,6 +394,7 @@ class SearchResource(SyncAPIResource):
                 "asset_id": asset_id,
                 "bbox": bbox,
                 "center": center,
+                "contributor_ids": contributor_ids,
                 "image": image,
                 "library_id": library_id,
                 "limit": limit,
@@ -445,6 +461,7 @@ class AsyncSearchResource(AsyncAPIResource):
         asset_id: Optional[str] | Omit = omit,
         bbox: Optional[str] | Omit = omit,
         center: Optional[str] | Omit = omit,
+        contributor_ids: Optional[SequenceNotStr[str]] | Omit = omit,
         include: Optional[SequenceNotStr[str]] | Omit = omit,
         library_id: Optional[str] | Omit = omit,
         limit: int | Omit = omit,
@@ -469,12 +486,12 @@ class AsyncSearchResource(AsyncAPIResource):
         structured filters. To browse by structured filters without search text or an
         image, list assets instead.
 
-        Typed filters narrow results by album, person, rating, media type, date, or
-        location. There is no typed camera or place-name filter — those terms go in the
-        free-text `query`, which matches metadata text as well as what's visible in the
-        photo. Indexed videos can match visible content in their stored display frame,
-        as well as text (file name, metadata, and person or album names). Search does
-        not analyze audio, motion, or the full clip.
+        Typed filters narrow results by album, person, contributor, rating, media type,
+        date, or location. There is no typed camera or place-name filter — those terms
+        go in the free-text `query`, which matches metadata text as well as what's
+        visible in the photo. Indexed videos can match visible content in their stored
+        display frame, as well as text (file name, metadata, and person or album names).
+        Search does not analyze audio, motion, or the full clip.
 
         **Location filtering is by coordinate,** in two mutually-exclusive modes: a
         radius (`center` + `radius`) or a bounding box (`bbox`).
@@ -507,6 +524,12 @@ class AsyncSearchResource(AsyncAPIResource):
           center: Center point of a radius location filter: two comma-separated decimal-degree
               numbers `longitude,latitude`, e.g. `-77.05,38.95`. Supply with `radius`.
               Mutually exclusive with `bbox`.
+
+          contributor_ids: Return only assets uploaded by any of these users (a union: each asset has one
+              uploader). Pass an asset's `contributor_id`, or the `id` of an entry in the
+              library's contributor list; an ID that matches no contributor adds no assets.
+              Accepts up to 200 IDs, as repeated `contributor_ids` values or comma-delimited
+              in one value.
 
           include: Opt-in expansion fields. Supported values: `metadata` (camera/EXIF/GPS and
               location names), `faces`, `bodies` (people found without a face record),
@@ -599,6 +622,7 @@ class AsyncSearchResource(AsyncAPIResource):
                         "asset_id": asset_id,
                         "bbox": bbox,
                         "center": center,
+                        "contributor_ids": contributor_ids,
                         "include": include,
                         "library_id": library_id,
                         "limit": limit,
@@ -626,6 +650,7 @@ class AsyncSearchResource(AsyncAPIResource):
         asset_id: Optional[str] | Omit = omit,
         bbox: Optional[str] | Omit = omit,
         center: Optional[str] | Omit = omit,
+        contributor_ids: Optional[SequenceNotStr[str]] | Omit = omit,
         image: Optional[FileTypes] | Omit = omit,
         library_id: Optional[str] | Omit = omit,
         limit: int | Omit = omit,
@@ -694,6 +719,12 @@ class AsyncSearchResource(AsyncAPIResource):
           center: Center point of a radius location filter: two comma-separated decimal-degree
               numbers `longitude,latitude`, e.g. `-77.05,38.95`. Supply with `radius`.
               Mutually exclusive with `bbox`.
+
+          contributor_ids: Return only assets uploaded by any of these users (a union: each asset has one
+              uploader). Pass an asset's `contributor_id`, or the `id` of an entry in the
+              library's contributor list; an ID that matches no contributor adds no assets.
+              Accepts up to 200 IDs, as repeated `contributor_ids` values or comma-delimited
+              in one value.
 
           image: Image to search by; finds visually similar photos. When `query` is also
               provided, both the text and the image count toward relevance. At most 25 MiB.
@@ -767,6 +798,7 @@ class AsyncSearchResource(AsyncAPIResource):
                 "asset_id": asset_id,
                 "bbox": bbox,
                 "center": center,
+                "contributor_ids": contributor_ids,
                 "image": image,
                 "library_id": library_id,
                 "limit": limit,

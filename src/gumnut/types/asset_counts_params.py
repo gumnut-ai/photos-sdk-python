@@ -43,6 +43,15 @@ class AssetCountsParams(TypedDict, total=False):
     Mutually exclusive with `bbox`.
     """
 
+    contributor_ids: Optional[SequenceNotStr[str]]
+    """
+    Return only assets uploaded by any of these users (a union: each asset has one
+    uploader). Pass an asset's `contributor_id`, or the `id` of an entry in the
+    library's contributor list; an ID that matches no contributor adds no assets.
+    Accepts up to 200 IDs, as repeated `contributor_ids` values or comma-delimited
+    in one value.
+    """
+
     group_by: Literal["day", "week", "month", "year"]
     """Calendar period to use for each count bucket."""
 
