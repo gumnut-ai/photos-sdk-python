@@ -1,5 +1,19 @@
 # Changelog
 
+## [0.195.0](https://github.com/gumnut-ai/photos-sdk-python/compare/v0.194.0...v0.195.0) (2026-12-09)
+
+
+### Features
+
+* **api:** api update ([f59f1a4](https://github.com/gumnut-ai/photos-sdk-python/commit/f59f1a411ac4ff34f8b2e45b73d8e95ed42c8bcc))
+* **api:** api update ([29237da](https://github.com/gumnut-ai/photos-sdk-python/commit/29237da6b2cf19aa05ed6c08928b50642b2ff8a5))
+* **api:** api update ([6a384e0](https://github.com/gumnut-ai/photos-sdk-python/commit/6a384e001835e869b326f21b1e844dc15a695a95))
+* **api:** api update ([5aebd42](https://github.com/gumnut-ai/photos-sdk-python/commit/5aebd42160da9942e9a4462aa519305575992e16))
+* **api:** api update ([6f0ef16](https://github.com/gumnut-ai/photos-sdk-python/commit/6f0ef16dcdf17136d3ed11e85b645204650360ac))
+* **api:** api update ([94d08b9](https://github.com/gumnut-ai/photos-sdk-python/commit/94d08b95b281a19edb14eed57871bfc8662d4801))
+* **api:** api update ([15e805f](https://github.com/gumnut-ai/photos-sdk-python/commit/15e805f0f6354b1677d627b68393f1c2e2c368c6))
+* **api:** map the contributor list endpoint ([ec83a15](https://github.com/gumnut-ai/photos-sdk-python/commit/ec83a1507094ad413b54b316a5a2972c8ed3f776))
+
 ## [0.194.0](https://github.com/gumnut-ai/photos-sdk-python/compare/v0.193.0...v0.194.0) (2026-12-04)
 
 ### Features
