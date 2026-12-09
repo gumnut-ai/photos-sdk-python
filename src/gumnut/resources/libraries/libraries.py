@@ -245,6 +245,10 @@ class LibrariesResource(SyncAPIResource):
         By default trashed libraries are excluded. Pass `state=trashed` to list the
         trash drawer (ordered by most recently trashed) or `state=all` for both.
 
+        In the Gumnut app, the list also has a `guest` entry, after the others, for each
+        library the user reaches only through albums they joined. API keys, OAuth tokens
+        and MCP never get guest entries, and `state=trashed` never includes them.
+
         Args:
           state: Which set of libraries to return: `live` (default — excludes trashed), `trashed`
               (only trashed, ordered by most recently trashed), or `all` (both).
@@ -602,6 +606,10 @@ class AsyncLibrariesResource(AsyncAPIResource):
 
         By default trashed libraries are excluded. Pass `state=trashed` to list the
         trash drawer (ordered by most recently trashed) or `state=all` for both.
+
+        In the Gumnut app, the list also has a `guest` entry, after the others, for each
+        library the user reaches only through albums they joined. API keys, OAuth tokens
+        and MCP never get guest entries, and `state=trashed` never includes them.
 
         Args:
           state: Which set of libraries to return: `live` (default — excludes trashed), `trashed`

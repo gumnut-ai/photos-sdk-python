@@ -16,8 +16,8 @@ class LibraryResponse(BaseModel):
     id: str
     """Unique library identifier with 'lib\\__' prefix"""
 
-    asset_count: int
-    """Total number of assets in this library"""
+    asset_count: Optional[int] = None
+    """Total number of assets in this library. Null for `guest`."""
 
     created_at: datetime
     """When this library was created"""
@@ -27,10 +27,15 @@ class LibraryResponse(BaseModel):
 
     owner: UserSummary
 
-    role: Literal["owner", "viewer", "collaborator"]
+    role: Literal["owner", "viewer", "collaborator", "guest"]
+    """The caller's role in this library.
 
-    storage_used_bytes: int
-    """Bytes of assets currently stored in this library"""
+    `guest` marks a library the caller reaches only through albums they joined: they
+    see those albums and nothing else in it.
+    """
+
+    storage_used_bytes: Optional[int] = None
+    """Bytes of assets currently stored in this library. Null for `guest`."""
 
     updated_at: datetime
     """When this library was last updated"""
@@ -41,5 +46,14 @@ class LibraryResponse(BaseModel):
     description: Optional[str] = None
     """Optional description text for the library"""
 
+    joined_album_count: Optional[int] = None
+    """For `guest`, the number of albums the caller joined in this library.
+
+    Null for every other role.
+    """
+
     storage_limit_bytes: Optional[int] = None
-    """Maximum bytes this library may store, or null if no per-library limit applies"""
+    """Maximum bytes this library may store, or null if no per-library limit applies.
+
+    Null for `guest`.
+    """

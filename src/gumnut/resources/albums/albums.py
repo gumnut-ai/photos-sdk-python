@@ -252,6 +252,9 @@ class AlbumsResource(SyncAPIResource):
         Returns album metadata only — to list the assets inside an album, list assets
         with `album_id`.
 
+        In the Gumnut app, for a `guest` library from the library list, only the live
+        albums the user joined are listed, so `state=trashed` lists none.
+
         **Pagination** is cursor-based: when `has_more` is true, pass the `id` of the
         last album in `data` as `starting_after_id` to fetch the next page.
 
@@ -654,6 +657,9 @@ class AsyncAlbumsResource(AsyncAPIResource):
 
         Returns album metadata only — to list the assets inside an album, list assets
         with `album_id`.
+
+        In the Gumnut app, for a `guest` library from the library list, only the live
+        albums the user joined are listed, so `state=trashed` lists none.
 
         **Pagination** is cursor-based: when `has_more` is true, pass the `id` of the
         last album in `data` as `starting_after_id` to fetch the next page.

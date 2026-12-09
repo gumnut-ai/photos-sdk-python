@@ -2,6 +2,7 @@
 
 from typing import Dict, Optional
 from datetime import datetime
+from typing_extensions import Literal
 
 from .._models import BaseModel
 from .shared.asset_variant import AssetVariant
@@ -25,6 +26,13 @@ class AlbumResponse(BaseModel):
     """Display name of the album.
 
     Names supplied as text on create or update are trimmed and must not be blank.
+    """
+
+    role: Literal["owner", "collaborator", "contributor", "viewer"]
+    """The caller's role in this album.
+
+    For a library member it is at least their library role. In the Gumnut app, when
+    listing albums, a role they hold on this album alone can raise it.
     """
 
     updated_at: datetime
