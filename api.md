@@ -282,6 +282,18 @@ Methods:
 - <code title="post /api/people/bulk-update">client.people.<a href="./src/gumnut/resources/people.py">bulk_update_people</a>(\*\*<a href="src/gumnut/types/person_bulk_update_people_params.py">params</a>) -> <a href="./src/gumnut/types/person_bulk_update_people_response.py">PersonBulkUpdatePeopleResponse</a></code>
 - <code title="post /api/people/{person_id}/merge">client.people.<a href="./src/gumnut/resources/people.py">merge</a>(person_id, \*\*<a href="src/gumnut/types/person_merge_params.py">params</a>) -> <a href="./src/gumnut/types/person_response.py">PersonResponse</a></code>
 
+# Contributors
+
+Types:
+
+```python
+from gumnut.types import ContributorResponse
+```
+
+Methods:
+
+- <code title="get /api/contributors">client.contributors.<a href="./src/gumnut/resources/contributors.py">list</a>(\*\*<a href="src/gumnut/types/contributor_list_params.py">params</a>) -> <a href="./src/gumnut/types/contributor_response.py">SyncCursorPage[ContributorResponse]</a></code>
+
 # Ping
 
 Types:

@@ -54,6 +54,7 @@ from .asset_restore_params import AssetRestoreParams as AssetRestoreParams
 from .asset_trash_response import AssetTrashResponse as AssetTrashResponse
 from .body_delete_response import BodyDeleteResponse as BodyDeleteResponse
 from .body_retrieve_params import BodyRetrieveParams as BodyRetrieveParams
+from .contributor_response import ContributorResponse as ContributorResponse
 from .face_delete_response import FaceDeleteResponse as FaceDeleteResponse
 from .face_retrieve_params import FaceRetrieveParams as FaceRetrieveParams
 from .person_create_params import PersonCreateParams as PersonCreateParams
@@ -80,6 +81,7 @@ from .stack_set_cover_params import StackSetCoverParams as StackSetCoverParams
 from .album_asset_list_params import AlbumAssetListParams as AlbumAssetListParams
 from .api_key_create_response import APIKeyCreateResponse as APIKeyCreateResponse
 from .api_key_delete_response import APIKeyDeleteResponse as APIKeyDeleteResponse
+from .contributor_list_params import ContributorListParams as ContributorListParams
 from .library_delete_response import LibraryDeleteResponse as LibraryDeleteResponse
 from .asset_delete_list_params import AssetDeleteListParams as AssetDeleteListParams
 from .asset_empty_trash_params import AssetEmptyTrashParams as AssetEmptyTrashParams

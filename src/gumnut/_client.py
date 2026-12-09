@@ -53,6 +53,7 @@ if TYPE_CHECKING:
         feedback as feedback_resources,
         libraries as libraries_resources,
         album_assets as album_assets_resources,
+        contributors as contributors_resources,
     )
     from .resources.ping import PingResource, AsyncPingResource
     from .resources.faces import FacesResource, AsyncFacesResource
@@ -67,6 +68,7 @@ if TYPE_CHECKING:
     from .resources.api_keys import APIKeysResource, AsyncAPIKeysResource
     from .resources.feedback import FeedbackResource, AsyncFeedbackResource
     from .resources.album_assets import AlbumAssetsResource, AsyncAlbumAssetsResource
+    from .resources.contributors import ContributorsResource, AsyncContributorsResource
     from .resources.albums.albums import AlbumsResource, AsyncAlbumsResource
     from .resources.assets.assets import AssetsResource, AsyncAssetsResource
     from .resources.libraries.libraries import LibrariesResource, AsyncLibrariesResource
@@ -217,6 +219,13 @@ class Gumnut(SyncAPIClient):
         from .resources.people import PeopleResource
 
         return PeopleResource(self)
+
+    @cached_property
+    def contributors(self) -> ContributorsResource:
+        """The users who uploaded a library's or an album's assets."""
+        from .resources.contributors import ContributorsResource
+
+        return ContributorsResource(self)
 
     @cached_property
     def ping(self) -> PingResource:
@@ -531,6 +540,13 @@ class AsyncGumnut(AsyncAPIClient):
         return AsyncPeopleResource(self)
 
     @cached_property
+    def contributors(self) -> AsyncContributorsResource:
+        """The users who uploaded a library's or an album's assets."""
+        from .resources.contributors import AsyncContributorsResource
+
+        return AsyncContributorsResource(self)
+
+    @cached_property
     def ping(self) -> AsyncPingResource:
         """Service health."""
         from .resources.ping import AsyncPingResource
@@ -789,6 +805,13 @@ class GumnutWithRawResponse:
         return PeopleResourceWithRawResponse(self._client.people)
 
     @cached_property
+    def contributors(self) -> contributors_resources.ContributorsResourceWithRawResponse:
+        """The users who uploaded a library's or an album's assets."""
+        from .resources.contributors import ContributorsResourceWithRawResponse
+
+        return ContributorsResourceWithRawResponse(self._client.contributors)
+
+    @cached_property
     def ping(self) -> ping_resources.PingResourceWithRawResponse:
         """Service health."""
         from .resources.ping import PingResourceWithRawResponse
@@ -917,6 +940,13 @@ class AsyncGumnutWithRawResponse:
         from .resources.people import AsyncPeopleResourceWithRawResponse
 
         return AsyncPeopleResourceWithRawResponse(self._client.people)
+
+    @cached_property
+    def contributors(self) -> contributors_resources.AsyncContributorsResourceWithRawResponse:
+        """The users who uploaded a library's or an album's assets."""
+        from .resources.contributors import AsyncContributorsResourceWithRawResponse
+
+        return AsyncContributorsResourceWithRawResponse(self._client.contributors)
 
     @cached_property
     def ping(self) -> ping_resources.AsyncPingResourceWithRawResponse:
@@ -1049,6 +1079,13 @@ class GumnutWithStreamedResponse:
         return PeopleResourceWithStreamingResponse(self._client.people)
 
     @cached_property
+    def contributors(self) -> contributors_resources.ContributorsResourceWithStreamingResponse:
+        """The users who uploaded a library's or an album's assets."""
+        from .resources.contributors import ContributorsResourceWithStreamingResponse
+
+        return ContributorsResourceWithStreamingResponse(self._client.contributors)
+
+    @cached_property
     def ping(self) -> ping_resources.PingResourceWithStreamingResponse:
         """Service health."""
         from .resources.ping import PingResourceWithStreamingResponse
@@ -1177,6 +1214,13 @@ class AsyncGumnutWithStreamedResponse:
         from .resources.people import AsyncPeopleResourceWithStreamingResponse
 
         return AsyncPeopleResourceWithStreamingResponse(self._client.people)
+
+    @cached_property
+    def contributors(self) -> contributors_resources.AsyncContributorsResourceWithStreamingResponse:
+        """The users who uploaded a library's or an album's assets."""
+        from .resources.contributors import AsyncContributorsResourceWithStreamingResponse
+
+        return AsyncContributorsResourceWithStreamingResponse(self._client.contributors)
 
     @cached_property
     def ping(self) -> ping_resources.AsyncPingResourceWithStreamingResponse:

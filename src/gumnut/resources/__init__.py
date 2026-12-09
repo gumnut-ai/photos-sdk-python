@@ -128,6 +128,14 @@ from .album_assets import (
     AlbumAssetsResourceWithStreamingResponse,
     AsyncAlbumAssetsResourceWithStreamingResponse,
 )
+from .contributors import (
+    ContributorsResource,
+    AsyncContributorsResource,
+    ContributorsResourceWithRawResponse,
+    AsyncContributorsResourceWithRawResponse,
+    ContributorsResourceWithStreamingResponse,
+    AsyncContributorsResourceWithStreamingResponse,
+)
 
 __all__ = [
     "FeedbackResource",
@@ -196,6 +204,12 @@ __all__ = [
     "AsyncPeopleResourceWithRawResponse",
     "PeopleResourceWithStreamingResponse",
     "AsyncPeopleResourceWithStreamingResponse",
+    "ContributorsResource",
+    "AsyncContributorsResource",
+    "ContributorsResourceWithRawResponse",
+    "AsyncContributorsResourceWithRawResponse",
+    "ContributorsResourceWithStreamingResponse",
+    "AsyncContributorsResourceWithStreamingResponse",
     "PingResource",
     "AsyncPingResource",
     "PingResourceWithRawResponse",
