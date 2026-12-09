@@ -126,11 +126,11 @@ class SearchSearchAssetsParams(TypedDict, total=False):
     person_ids: Optional[SequenceNotStr[str]]
     """
     Filter to assets where ALL of these people appear (intersection, not union), by
-    a face or a body linked to them unless `person_link` says otherwise. Accepts
-    multiple `person_ids=` form fields or a single comma-delimited value (e.g.,
-    `person_123,person_abc`). Person IDs are carried by the entries of an asset's
-    `people` field (returned with `include=people`). A body match may not show their
-    face, so when choosing photos of someone, prefer `person_link=face`.
+    a face or a body linked to them unless `person_link` says otherwise. Accepts up
+    to 200 IDs across repeated or comma-delimited `person_ids` values. Person IDs
+    are carried by the entries of an asset's `people` field (returned with
+    `include=people`). A body match may not show their face, so when choosing photos
+    of someone, prefer `person_link=face`.
     """
 
     person_link: Literal["any", "face", "body"]
