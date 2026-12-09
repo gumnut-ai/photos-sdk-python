@@ -186,7 +186,8 @@ class SearchResource(SyncAPIResource):
               Resolve album and people names to IDs and pass them as `album_id` and
               `person_ids`; convert date phrases like 'in 2023' into ISO 8601 bounds on
               `local_datetime_after`/`local_datetime_before` (here, `2023-01-01` and
-              `2024-01-01`). None of those belong in `query`.
+              `2024-01-01`). None of those belong in `query`. To filter by who uploaded the
+              asset, resolve contributor names to IDs and pass them as `contributor_ids`.
 
           radius: Radius of the `center` location filter, in meters (greater than 0, at most
               50,000). Supply with `center`. Mutually exclusive with `bbox`.
@@ -590,7 +591,8 @@ class AsyncSearchResource(AsyncAPIResource):
               Resolve album and people names to IDs and pass them as `album_id` and
               `person_ids`; convert date phrases like 'in 2023' into ISO 8601 bounds on
               `local_datetime_after`/`local_datetime_before` (here, `2023-01-01` and
-              `2024-01-01`). None of those belong in `query`.
+              `2024-01-01`). None of those belong in `query`. To filter by who uploaded the
+              asset, resolve contributor names to IDs and pass them as `contributor_ids`.
 
           radius: Radius of the `center` location filter, in meters (greater than 0, at most
               50,000). Supply with `center`. Mutually exclusive with `bbox`.
