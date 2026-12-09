@@ -1,5 +1,38 @@
 # Changelog
 
+## [0.195.0](https://github.com/gumnut-ai/photos-sdk-python/compare/v0.194.0...v0.195.0) (2026-12-09)
+
+### ⚠ BREAKING CHANGES
+
+* **libraries:** `LibraryResponse.asset_count` and `LibraryResponse.storage_used_bytes` are now `Optional[int]` and are `None` for a `guest` library, and `LibraryResponse.role` can now be `"guest"`. Type checkers flag code that uses either count without checking for `None`, or that handles only the `owner`, `viewer` and `collaborator` roles. A `guest` entry is a library the caller reaches only through albums they joined, and only the Gumnut app's own sessions get one: API keys, OAuth tokens and MCP never do, so their responses keep the old values. ([6a384e0](https://github.com/gumnut-ai/photos-sdk-python/commit/6a384e001835e869b326f21b1e844dc15a695a95))
+* **albums:** `AlbumResponse` has a new required `role` field (see Features), so code or tests that construct an `AlbumResponse` directly now need to pass it. ([6a384e0](https://github.com/gumnut-ai/photos-sdk-python/commit/6a384e001835e869b326f21b1e844dc15a695a95))
+
+### Features
+
+* **contributors:** new `contributors.list()` lists the users who uploaded a library's live assets, or, with `album_id`, the live assets in one album. Each `ContributorResponse` has `id`, `display_name` (`None` when no display name is available) and `asset_count`, the number of those assets the user uploaded. Results are ordered by `asset_count`, highest first, and include only active accounts with live uploads in that scope. It returns a `SyncCursorPage[ContributorResponse]` (an `AsyncPaginator` on the async client) that pages on `starting_after_id` with `limit` from 1 to 200 (default 20), like `people.list()`. Use it to show a name for an asset's `contributor_id` and to offer a contributor filter. ([ec83a15](https://github.com/gumnut-ai/photos-sdk-python/commit/ec83a1507094ad413b54b316a5a2972c8ed3f776))
+* **assets:** `AssetResponse` has a new `contributor_id` field, the ID of the user who uploaded the asset. It is `None` when no uploader is recorded: the asset predates upload attribution, or the uploader's user record was removed. A deleted account is deactivated and keeps its ID. Look up display names with `contributors.list()`; an ID with no entry there has no display name to show. ([5aebd42](https://github.com/gumnut-ai/photos-sdk-python/commit/5aebd42160da9942e9a4462aa519305575992e16))
+* **assets:** `assets.list()`, `assets.counts()`, `assets.cluster_by_geo()`, `search.search()` and `search.search_assets()` take a new optional `contributor_ids` argument that returns only assets uploaded by any of the given users. Pass an asset's `contributor_id` or the `id` of a `contributors.list()` entry; an ID that matches no contributor adds no assets. It accepts up to 200 IDs and narrows results together with the other filters, such as album and person. ([5aebd42](https://github.com/gumnut-ai/photos-sdk-python/commit/5aebd42160da9942e9a4462aa519305575992e16))
+* **assets:** `assets.create()` takes a new optional `album_id` argument that uploads straight into an album. The album must be live and in the upload's library, or the call raises `NotFoundError` (404) and nothing is stored. When the call succeeds, the asset is in that album, including when the upload deduplicates to an existing asset. The response is unchanged and does not say whether the asset was newly added to the album or already in it. ([94d08b9](https://github.com/gumnut-ai/photos-sdk-python/commit/94d08b95b281a19edb14eed57871bfc8662d4801))
+* **albums:** `AlbumResponse` has a new `role` field, the caller's role in the album: `owner`, `collaborator`, `contributor` or `viewer`. For a library member it is at least their library role; in the Gumnut app, a role they hold on the album alone can raise it when listing albums. ([6a384e0](https://github.com/gumnut-ai/photos-sdk-python/commit/6a384e001835e869b326f21b1e844dc15a695a95))
+* **libraries:** `LibraryResponse` has a new `joined_album_count` field: for a `guest` library, the number of albums the caller joined in it, and `None` for every other role. ([6a384e0](https://github.com/gumnut-ai/photos-sdk-python/commit/6a384e001835e869b326f21b1e844dc15a695a95))
+
+### Documentation
+
+* **albums:** the `AlbumResponse.asset_count` docstring now says it counts only live assets and excludes assets in trash, as described under API behavior below. ([15e805f](https://github.com/gumnut-ai/photos-sdk-python/commit/15e805f0f6354b1677d627b68393f1c2e2c368c6))
+* **users:** the `UserResponse.face_detection_preference` docstring now describes the opt-in rule under API behavior below. The field itself is unchanged. ([6f0ef16](https://github.com/gumnut-ai/photos-sdk-python/commit/6f0ef16dcdf17136d3ed11e85b645204650360ac))
+* **libraries:** the `libraries.list()` and `albums.list()` docstrings describe guest libraries in the Gumnut app: the library list ends with a `guest` entry for each library the user reaches only through albums they joined, and `albums.list()` on one lists only the live albums they joined, so `state="trashed"` lists none. ([6a384e0](https://github.com/gumnut-ai/photos-sdk-python/commit/6a384e001835e869b326f21b1e844dc15a695a95))
+* **search:** the `search.search()` `query` docstring now says to filter by uploader with `contributor_ids` rather than in the query text. ([29237da](https://github.com/gumnut-ai/photos-sdk-python/commit/29237da6b2cf19aa05ed6c08928b50642b2ff8a5))
+* **assets, search:** the `person_ids` docstrings say the 200-ID limit counts repeated and comma-delimited values together, and the search methods now state the limit too (see API behavior below). ([f59f1a4](https://github.com/gumnut-ai/photos-sdk-python/commit/f59f1a411ac4ff34f8b2e45b73d8e95ed42c8bcc))
+
+### API behavior
+
+These come from the API, not this release, and apply to every SDK version:
+
+* `AlbumResponse.asset_count` now counts only the album's live assets. It goes down when a member is moved to trash and back up when it is restored; an album whose only assets are in trash reports 0.
+* `assets.create()` now looks for a duplicate before checking storage caps. Re-uploading a file whose bytes already exist in the target library returns the existing asset with 200 even when the library owner or the library is at its storage cap, so a retry of an upload that already reached the server succeeds. Any other upload at a storage cap is still refused with 507.
+* Automatic face detection now needs an explicit on preference. While `UserResponse.face_detection_preference` is `None` (not chosen yet), new photos are no longer detected automatically; it is also subject to regional availability. Existing faces and manual tagging are unaffected, and turning detection on later does not go back over photos skipped in the meantime.
+* `search.search()` and `search.search_assets()` now raise `UnprocessableEntityError` (422) when `person_ids` has more than 200 distinct IDs, as `assets.list()`, `assets.counts()` and `assets.cluster_by_geo()` already did. IDs are counted after splitting comma-delimited values and removing duplicates.
+
 ## [0.194.0](https://github.com/gumnut-ai/photos-sdk-python/compare/v0.193.0...v0.194.0) (2026-12-04)
 
 ### Features
