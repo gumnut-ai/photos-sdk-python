@@ -46,6 +46,7 @@ class TestAssets:
             device_id="teds-iphone",
             file_created_at=parse_datetime("2026-05-04T10:30:00+10:00"),
             file_modified_at=parse_datetime("2026-05-04T10:30:00+10:00"),
+            album_id="album_2c6ihMLYJUt3vctZWi9SNQ",
             library_id="lib_2c6ihMLYJUt3vctZWi9SNP",
         )
         assert_matches_type(AssetResponse, asset, path=["response"])
@@ -661,6 +662,7 @@ class TestAsyncAssets:
             device_id="teds-iphone",
             file_created_at=parse_datetime("2026-05-04T10:30:00+10:00"),
             file_modified_at=parse_datetime("2026-05-04T10:30:00+10:00"),
+            album_id="album_2c6ihMLYJUt3vctZWi9SNQ",
             library_id="lib_2c6ihMLYJUt3vctZWi9SNP",
         )
         assert_matches_type(AssetResponse, asset, path=["response"])

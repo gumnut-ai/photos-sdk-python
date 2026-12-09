@@ -105,6 +105,7 @@ class AssetsResource(SyncAPIResource):
         device_id: str,
         file_created_at: Union[str, datetime],
         file_modified_at: Union[str, datetime],
+        album_id: Optional[str] | Omit = omit,
         library_id: Optional[str] | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
@@ -117,16 +118,16 @@ class AssetsResource(SyncAPIResource):
         Uploads a new asset (image or video) and its metadata as multipart form data,
         returning the created asset with 201. Uploads are deduplicated per library by
         the file's SHA-256 checksum: re-uploading a file whose bytes already exist in
-        the target library stores nothing and returns the existing asset with 200.
-        Storage caps are checked before the duplicate lookup, so an upload is refused
-        with 507 whenever the library owner or the target library is already at its
-        storage cap — even when the bytes would have deduplicated to an existing asset.
-        A transient upstream storage error returns 502 — retryable after the
-        `Retry-After` interval. When `library_id` is omitted and no default library can
-        be chosen (the account has multiple live libraries), the request is refused
-        with 400. Image metadata is extracted before the response returns; the rest of
-        processing (thumbnails, search indexing, face detection, and video metadata
-        extraction) continues asynchronously after the response.
+        the target library stores nothing and returns the existing asset with 200, even
+        when the library owner or the target library is at its storage cap. Any other
+        upload at a storage cap is refused with 507. When `album_id` is given, the asset
+        is in that album when the request succeeds. A transient upstream storage error
+        returns 502 — retryable after the `Retry-After` interval. When `library_id` is
+        omitted and no default library can be chosen (the account has multiple live
+        libraries), the request is refused with 400. Image metadata is extracted before
+        the response returns; the rest of processing (thumbnails, search indexing, face
+        detection, and video metadata extraction) continues asynchronously after the
+        response.
 
         Args:
           asset_data: The image or video file, sent as a binary multipart part with a filename. The
@@ -150,6 +151,11 @@ class AssetsResource(SyncAPIResource):
           file_modified_at: When the file was last modified on the uploading device, as an ISO 8601
               datetime.
 
+          album_id: Album to add the uploaded asset to. The album must be live and in the upload's
+              library, or the request is refused with 404 and nothing is stored. When given,
+              the asset is in the album when the request succeeds, including when the upload
+              deduplicates to an existing asset.
+
           library_id: Library to upload into. For an all-library credential, omit to use the account's
               sole live library or create a fresh default when there are no live libraries;
               pass explicitly when the account has multiple live libraries. For a
@@ -171,6 +177,7 @@ class AssetsResource(SyncAPIResource):
                 "device_id": device_id,
                 "file_created_at": file_created_at,
                 "file_modified_at": file_modified_at,
+                "album_id": album_id,
                 "library_id": library_id,
             },
             [["asset_data"]],
@@ -1259,6 +1266,7 @@ class AsyncAssetsResource(AsyncAPIResource):
         device_id: str,
         file_created_at: Union[str, datetime],
         file_modified_at: Union[str, datetime],
+        album_id: Optional[str] | Omit = omit,
         library_id: Optional[str] | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
@@ -1271,16 +1279,16 @@ class AsyncAssetsResource(AsyncAPIResource):
         Uploads a new asset (image or video) and its metadata as multipart form data,
         returning the created asset with 201. Uploads are deduplicated per library by
         the file's SHA-256 checksum: re-uploading a file whose bytes already exist in
-        the target library stores nothing and returns the existing asset with 200.
-        Storage caps are checked before the duplicate lookup, so an upload is refused
-        with 507 whenever the library owner or the target library is already at its
-        storage cap — even when the bytes would have deduplicated to an existing asset.
-        A transient upstream storage error returns 502 — retryable after the
-        `Retry-After` interval. When `library_id` is omitted and no default library can
-        be chosen (the account has multiple live libraries), the request is refused
-        with 400. Image metadata is extracted before the response returns; the rest of
-        processing (thumbnails, search indexing, face detection, and video metadata
-        extraction) continues asynchronously after the response.
+        the target library stores nothing and returns the existing asset with 200, even
+        when the library owner or the target library is at its storage cap. Any other
+        upload at a storage cap is refused with 507. When `album_id` is given, the asset
+        is in that album when the request succeeds. A transient upstream storage error
+        returns 502 — retryable after the `Retry-After` interval. When `library_id` is
+        omitted and no default library can be chosen (the account has multiple live
+        libraries), the request is refused with 400. Image metadata is extracted before
+        the response returns; the rest of processing (thumbnails, search indexing, face
+        detection, and video metadata extraction) continues asynchronously after the
+        response.
 
         Args:
           asset_data: The image or video file, sent as a binary multipart part with a filename. The
@@ -1304,6 +1312,11 @@ class AsyncAssetsResource(AsyncAPIResource):
           file_modified_at: When the file was last modified on the uploading device, as an ISO 8601
               datetime.
 
+          album_id: Album to add the uploaded asset to. The album must be live and in the upload's
+              library, or the request is refused with 404 and nothing is stored. When given,
+              the asset is in the album when the request succeeds, including when the upload
+              deduplicates to an existing asset.
+
           library_id: Library to upload into. For an all-library credential, omit to use the account's
               sole live library or create a fresh default when there are no live libraries;
               pass explicitly when the account has multiple live libraries. For a
@@ -1325,6 +1338,7 @@ class AsyncAssetsResource(AsyncAPIResource):
                 "device_id": device_id,
                 "file_created_at": file_created_at,
                 "file_modified_at": file_modified_at,
+                "album_id": album_id,
                 "library_id": library_id,
             },
             [["asset_data"]],

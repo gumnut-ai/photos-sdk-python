@@ -49,6 +49,14 @@ class AssetCreateParams(TypedDict, total=False):
     datetime.
     """
 
+    album_id: Optional[str]
+    """Album to add the uploaded asset to.
+
+    The album must be live and in the upload's library, or the request is refused
+    with 404 and nothing is stored. When given, the asset is in the album when the
+    request succeeds, including when the upload deduplicates to an existing asset.
+    """
+
     library_id: Optional[str]
     """Library to upload into.
 
