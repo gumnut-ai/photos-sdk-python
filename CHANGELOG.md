@@ -5,6 +5,7 @@
 ### ⚠ BREAKING CHANGES
 
 * **libraries:** `LibraryResponse.asset_count` and `LibraryResponse.storage_used_bytes` are now `Optional[int]` and are `None` for a `guest` library, and `LibraryResponse.role` can now be `"guest"`. Type checkers flag code that uses either count without checking for `None`, or that handles only the `owner`, `viewer` and `collaborator` roles. A `guest` entry is a library the caller reaches only through albums they joined, and only the Gumnut app's own sessions get one: API keys, OAuth tokens and MCP never do, so their responses keep the old values. ([6a384e0](https://github.com/gumnut-ai/photos-sdk-python/commit/6a384e001835e869b326f21b1e844dc15a695a95))
+* **albums:** `AlbumResponse` has a new required `role` field (see Features), so code or tests that construct an `AlbumResponse` directly now need to pass it. ([6a384e0](https://github.com/gumnut-ai/photos-sdk-python/commit/6a384e001835e869b326f21b1e844dc15a695a95))
 
 ### Features
 
