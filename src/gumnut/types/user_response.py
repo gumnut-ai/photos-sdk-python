@@ -30,9 +30,10 @@ class UserResponse(BaseModel):
 
     face_detection_preference: Optional[bool] = None
     """
-    Whether automatic face detection is on for the libraries this user owns: true is
-    on, false is off, null means the user has not chosen yet. Faces are currently
-    detected automatically when this is true or null.
+    The owner's stored automatic face detection preference for the libraries they
+    own: true is on, false is off, and null means they have not chosen yet.
+    Automatic face detection requires an on preference and is subject to regional
+    availability.
     """
 
     favorite_display_mode: Literal["favorite", "rating"]
