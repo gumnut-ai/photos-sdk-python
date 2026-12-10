@@ -44,13 +44,11 @@ class SearchSearchParams(TypedDict, total=False):
     Mutually exclusive with `bbox`.
     """
 
-    contributor_ids: Optional[SequenceNotStr[str]]
+    contributor_id: Optional[str]
     """
-    Return only assets uploaded by any of these users (a union: each asset has one
-    uploader). Pass an asset's `contributor_id`, or the `id` of an entry in the
-    library's contributor list; an ID that matches no contributor adds no assets.
-    Accepts up to 200 IDs, as repeated `contributor_ids` values or comma-delimited
-    in one value.
+    Return only assets uploaded by this user — an asset's `contributor_id` or the
+    `id` of an entry in the library's contributor list, not a name. An ID that
+    matches no contributor returns no assets.
     """
 
     include: Optional[SequenceNotStr[str]]
@@ -142,7 +140,7 @@ class SearchSearchParams(TypedDict, total=False):
     `person_ids`; convert date phrases like 'in 2023' into ISO 8601 bounds on
     `local_datetime_after`/`local_datetime_before` (here, `2023-01-01` and
     `2024-01-01`). None of those belong in `query`. To filter by who uploaded the
-    asset, resolve contributor names to IDs and pass them as `contributor_ids`.
+    asset, resolve the contributor's name to an ID and pass it as `contributor_id`.
     """
 
     radius: Optional[float]

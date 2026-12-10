@@ -272,7 +272,7 @@ class AssetsResource(SyncAPIResource):
         album_id: Optional[str] | Omit = omit,
         bbox: Optional[str] | Omit = omit,
         center: Optional[str] | Omit = omit,
-        contributor_ids: Optional[SequenceNotStr[str]] | Omit = omit,
+        contributor_id: Optional[str] | Omit = omit,
         ids: Optional[SequenceNotStr[str]] | Omit = omit,
         include: Optional[SequenceNotStr[str]] | Omit = omit,
         library_id: Optional[str] | Omit = omit,
@@ -336,11 +336,9 @@ class AssetsResource(SyncAPIResource):
               numbers `longitude,latitude`, e.g. `-77.05,38.95`. Supply with `radius`.
               Mutually exclusive with `bbox`.
 
-          contributor_ids: Return only assets uploaded by any of these users (a union: each asset has one
-              uploader). Pass an asset's `contributor_id`, or the `id` of an entry in the
-              library's contributor list; an ID that matches no contributor adds no assets.
-              Accepts up to 200 IDs, as repeated `contributor_ids` values or comma-delimited
-              in one value.
+          contributor_id: Return only assets uploaded by this user — an asset's `contributor_id` or the
+              `id` of an entry in the library's contributor list, not a name. An ID that
+              matches no contributor returns no assets.
 
           ids: Look up specific assets by ID (max 200; each ID has the `asset_` prefix).
               Accepts multiple `ids=` query params or a single comma-delimited value (e.g.,
@@ -443,7 +441,7 @@ class AssetsResource(SyncAPIResource):
                         "album_id": album_id,
                         "bbox": bbox,
                         "center": center,
-                        "contributor_ids": contributor_ids,
+                        "contributor_id": contributor_id,
                         "ids": ids,
                         "include": include,
                         "library_id": library_id,
@@ -618,7 +616,7 @@ class AssetsResource(SyncAPIResource):
         cell_size: float,
         album_filter: Literal["all", "in_album", "not_in_album"] | Omit = omit,
         album_id: Optional[str] | Omit = omit,
-        contributor_ids: Optional[SequenceNotStr[str]] | Omit = omit,
+        contributor_id: Optional[str] | Omit = omit,
         library_id: Optional[str] | Omit = omit,
         local_datetime_after: Union[str, datetime, None] | Omit = omit,
         local_datetime_before: Union[str, datetime, None] | Omit = omit,
@@ -667,11 +665,9 @@ class AssetsResource(SyncAPIResource):
 
           album_id: Return only assets in this album — the album's `album_` ID, not its name.
 
-          contributor_ids: Return only assets uploaded by any of these users (a union: each asset has one
-              uploader). Pass an asset's `contributor_id`, or the `id` of an entry in the
-              library's contributor list; an ID that matches no contributor adds no assets.
-              Accepts up to 200 IDs, as repeated `contributor_ids` values or comma-delimited
-              in one value.
+          contributor_id: Return only assets uploaded by this user — an asset's `contributor_id` or the
+              `id` of an entry in the library's contributor list, not a name. An ID that
+              matches no contributor returns no assets.
 
           library_id: Library to cluster assets from. Optional if the user has a single live
               (non-trashed) library; required when they have multiple.
@@ -731,7 +727,7 @@ class AssetsResource(SyncAPIResource):
                         "cell_size": cell_size,
                         "album_filter": album_filter,
                         "album_id": album_id,
-                        "contributor_ids": contributor_ids,
+                        "contributor_id": contributor_id,
                         "library_id": library_id,
                         "local_datetime_after": local_datetime_after,
                         "local_datetime_before": local_datetime_before,
@@ -754,7 +750,7 @@ class AssetsResource(SyncAPIResource):
         album_id: Optional[str] | Omit = omit,
         bbox: Optional[str] | Omit = omit,
         center: Optional[str] | Omit = omit,
-        contributor_ids: Optional[SequenceNotStr[str]] | Omit = omit,
+        contributor_id: Optional[str] | Omit = omit,
         group_by: Literal["day", "week", "month", "year"] | Omit = omit,
         library_id: Optional[str] | Omit = omit,
         limit: int | Omit = omit,
@@ -812,11 +808,9 @@ class AssetsResource(SyncAPIResource):
               numbers `longitude,latitude`, e.g. `-77.05,38.95`. Supply with `radius`.
               Mutually exclusive with `bbox`.
 
-          contributor_ids: Return only assets uploaded by any of these users (a union: each asset has one
-              uploader). Pass an asset's `contributor_id`, or the `id` of an entry in the
-              library's contributor list; an ID that matches no contributor adds no assets.
-              Accepts up to 200 IDs, as repeated `contributor_ids` values or comma-delimited
-              in one value.
+          contributor_id: Return only assets uploaded by this user — an asset's `contributor_id` or the
+              `id` of an entry in the library's contributor list, not a name. An ID that
+              matches no contributor returns no assets.
 
           group_by: Calendar period to use for each count bucket.
 
@@ -888,7 +882,7 @@ class AssetsResource(SyncAPIResource):
                         "album_id": album_id,
                         "bbox": bbox,
                         "center": center,
-                        "contributor_ids": contributor_ids,
+                        "contributor_id": contributor_id,
                         "group_by": group_by,
                         "library_id": library_id,
                         "limit": limit,
@@ -1458,7 +1452,7 @@ class AsyncAssetsResource(AsyncAPIResource):
         album_id: Optional[str] | Omit = omit,
         bbox: Optional[str] | Omit = omit,
         center: Optional[str] | Omit = omit,
-        contributor_ids: Optional[SequenceNotStr[str]] | Omit = omit,
+        contributor_id: Optional[str] | Omit = omit,
         ids: Optional[SequenceNotStr[str]] | Omit = omit,
         include: Optional[SequenceNotStr[str]] | Omit = omit,
         library_id: Optional[str] | Omit = omit,
@@ -1522,11 +1516,9 @@ class AsyncAssetsResource(AsyncAPIResource):
               numbers `longitude,latitude`, e.g. `-77.05,38.95`. Supply with `radius`.
               Mutually exclusive with `bbox`.
 
-          contributor_ids: Return only assets uploaded by any of these users (a union: each asset has one
-              uploader). Pass an asset's `contributor_id`, or the `id` of an entry in the
-              library's contributor list; an ID that matches no contributor adds no assets.
-              Accepts up to 200 IDs, as repeated `contributor_ids` values or comma-delimited
-              in one value.
+          contributor_id: Return only assets uploaded by this user — an asset's `contributor_id` or the
+              `id` of an entry in the library's contributor list, not a name. An ID that
+              matches no contributor returns no assets.
 
           ids: Look up specific assets by ID (max 200; each ID has the `asset_` prefix).
               Accepts multiple `ids=` query params or a single comma-delimited value (e.g.,
@@ -1629,7 +1621,7 @@ class AsyncAssetsResource(AsyncAPIResource):
                         "album_id": album_id,
                         "bbox": bbox,
                         "center": center,
-                        "contributor_ids": contributor_ids,
+                        "contributor_id": contributor_id,
                         "ids": ids,
                         "include": include,
                         "library_id": library_id,
@@ -1806,7 +1798,7 @@ class AsyncAssetsResource(AsyncAPIResource):
         cell_size: float,
         album_filter: Literal["all", "in_album", "not_in_album"] | Omit = omit,
         album_id: Optional[str] | Omit = omit,
-        contributor_ids: Optional[SequenceNotStr[str]] | Omit = omit,
+        contributor_id: Optional[str] | Omit = omit,
         library_id: Optional[str] | Omit = omit,
         local_datetime_after: Union[str, datetime, None] | Omit = omit,
         local_datetime_before: Union[str, datetime, None] | Omit = omit,
@@ -1855,11 +1847,9 @@ class AsyncAssetsResource(AsyncAPIResource):
 
           album_id: Return only assets in this album — the album's `album_` ID, not its name.
 
-          contributor_ids: Return only assets uploaded by any of these users (a union: each asset has one
-              uploader). Pass an asset's `contributor_id`, or the `id` of an entry in the
-              library's contributor list; an ID that matches no contributor adds no assets.
-              Accepts up to 200 IDs, as repeated `contributor_ids` values or comma-delimited
-              in one value.
+          contributor_id: Return only assets uploaded by this user — an asset's `contributor_id` or the
+              `id` of an entry in the library's contributor list, not a name. An ID that
+              matches no contributor returns no assets.
 
           library_id: Library to cluster assets from. Optional if the user has a single live
               (non-trashed) library; required when they have multiple.
@@ -1919,7 +1909,7 @@ class AsyncAssetsResource(AsyncAPIResource):
                         "cell_size": cell_size,
                         "album_filter": album_filter,
                         "album_id": album_id,
-                        "contributor_ids": contributor_ids,
+                        "contributor_id": contributor_id,
                         "library_id": library_id,
                         "local_datetime_after": local_datetime_after,
                         "local_datetime_before": local_datetime_before,
@@ -1942,7 +1932,7 @@ class AsyncAssetsResource(AsyncAPIResource):
         album_id: Optional[str] | Omit = omit,
         bbox: Optional[str] | Omit = omit,
         center: Optional[str] | Omit = omit,
-        contributor_ids: Optional[SequenceNotStr[str]] | Omit = omit,
+        contributor_id: Optional[str] | Omit = omit,
         group_by: Literal["day", "week", "month", "year"] | Omit = omit,
         library_id: Optional[str] | Omit = omit,
         limit: int | Omit = omit,
@@ -2000,11 +1990,9 @@ class AsyncAssetsResource(AsyncAPIResource):
               numbers `longitude,latitude`, e.g. `-77.05,38.95`. Supply with `radius`.
               Mutually exclusive with `bbox`.
 
-          contributor_ids: Return only assets uploaded by any of these users (a union: each asset has one
-              uploader). Pass an asset's `contributor_id`, or the `id` of an entry in the
-              library's contributor list; an ID that matches no contributor adds no assets.
-              Accepts up to 200 IDs, as repeated `contributor_ids` values or comma-delimited
-              in one value.
+          contributor_id: Return only assets uploaded by this user — an asset's `contributor_id` or the
+              `id` of an entry in the library's contributor list, not a name. An ID that
+              matches no contributor returns no assets.
 
           group_by: Calendar period to use for each count bucket.
 
@@ -2076,7 +2064,7 @@ class AsyncAssetsResource(AsyncAPIResource):
                         "album_id": album_id,
                         "bbox": bbox,
                         "center": center,
-                        "contributor_ids": contributor_ids,
+                        "contributor_id": contributor_id,
                         "group_by": group_by,
                         "library_id": library_id,
                         "limit": limit,

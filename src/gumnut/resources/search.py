@@ -57,7 +57,7 @@ class SearchResource(SyncAPIResource):
         asset_id: Optional[str] | Omit = omit,
         bbox: Optional[str] | Omit = omit,
         center: Optional[str] | Omit = omit,
-        contributor_ids: Optional[SequenceNotStr[str]] | Omit = omit,
+        contributor_id: Optional[str] | Omit = omit,
         include: Optional[SequenceNotStr[str]] | Omit = omit,
         library_id: Optional[str] | Omit = omit,
         limit: int | Omit = omit,
@@ -121,11 +121,9 @@ class SearchResource(SyncAPIResource):
               numbers `longitude,latitude`, e.g. `-77.05,38.95`. Supply with `radius`.
               Mutually exclusive with `bbox`.
 
-          contributor_ids: Return only assets uploaded by any of these users (a union: each asset has one
-              uploader). Pass an asset's `contributor_id`, or the `id` of an entry in the
-              library's contributor list; an ID that matches no contributor adds no assets.
-              Accepts up to 200 IDs, as repeated `contributor_ids` values or comma-delimited
-              in one value.
+          contributor_id: Return only assets uploaded by this user — an asset's `contributor_id` or the
+              `id` of an entry in the library's contributor list, not a name. An ID that
+              matches no contributor returns no assets.
 
           include: Opt-in expansion fields. Supported values: `metadata` (camera/EXIF/GPS and
               location names), `faces`, `bodies` (people found without a face record),
@@ -187,7 +185,7 @@ class SearchResource(SyncAPIResource):
               `person_ids`; convert date phrases like 'in 2023' into ISO 8601 bounds on
               `local_datetime_after`/`local_datetime_before` (here, `2023-01-01` and
               `2024-01-01`). None of those belong in `query`. To filter by who uploaded the
-              asset, resolve contributor names to IDs and pass them as `contributor_ids`.
+              asset, resolve the contributor's name to an ID and pass it as `contributor_id`.
 
           radius: Radius of the `center` location filter, in meters (greater than 0, at most
               50,000). Supply with `center`. Mutually exclusive with `bbox`.
@@ -219,7 +217,7 @@ class SearchResource(SyncAPIResource):
                         "asset_id": asset_id,
                         "bbox": bbox,
                         "center": center,
-                        "contributor_ids": contributor_ids,
+                        "contributor_id": contributor_id,
                         "include": include,
                         "library_id": library_id,
                         "limit": limit,
@@ -247,7 +245,7 @@ class SearchResource(SyncAPIResource):
         asset_id: Optional[str] | Omit = omit,
         bbox: Optional[str] | Omit = omit,
         center: Optional[str] | Omit = omit,
-        contributor_ids: Optional[SequenceNotStr[str]] | Omit = omit,
+        contributor_id: Optional[str] | Omit = omit,
         image: Optional[FileTypes] | Omit = omit,
         library_id: Optional[str] | Omit = omit,
         limit: int | Omit = omit,
@@ -317,11 +315,9 @@ class SearchResource(SyncAPIResource):
               numbers `longitude,latitude`, e.g. `-77.05,38.95`. Supply with `radius`.
               Mutually exclusive with `bbox`.
 
-          contributor_ids: Return only assets uploaded by any of these users (a union: each asset has one
-              uploader). Pass an asset's `contributor_id`, or the `id` of an entry in the
-              library's contributor list; an ID that matches no contributor adds no assets.
-              Accepts up to 200 IDs, as repeated `contributor_ids` values or comma-delimited
-              in one value.
+          contributor_id: Return only assets uploaded by this user — an asset's `contributor_id` or the
+              `id` of an entry in the library's contributor list, not a name. An ID that
+              matches no contributor returns no assets.
 
           image: Image to search by; finds visually similar photos. When `query` is also
               provided, both the text and the image count toward relevance. At most 25 MiB.
@@ -395,7 +391,7 @@ class SearchResource(SyncAPIResource):
                 "asset_id": asset_id,
                 "bbox": bbox,
                 "center": center,
-                "contributor_ids": contributor_ids,
+                "contributor_id": contributor_id,
                 "image": image,
                 "library_id": library_id,
                 "limit": limit,
@@ -462,7 +458,7 @@ class AsyncSearchResource(AsyncAPIResource):
         asset_id: Optional[str] | Omit = omit,
         bbox: Optional[str] | Omit = omit,
         center: Optional[str] | Omit = omit,
-        contributor_ids: Optional[SequenceNotStr[str]] | Omit = omit,
+        contributor_id: Optional[str] | Omit = omit,
         include: Optional[SequenceNotStr[str]] | Omit = omit,
         library_id: Optional[str] | Omit = omit,
         limit: int | Omit = omit,
@@ -526,11 +522,9 @@ class AsyncSearchResource(AsyncAPIResource):
               numbers `longitude,latitude`, e.g. `-77.05,38.95`. Supply with `radius`.
               Mutually exclusive with `bbox`.
 
-          contributor_ids: Return only assets uploaded by any of these users (a union: each asset has one
-              uploader). Pass an asset's `contributor_id`, or the `id` of an entry in the
-              library's contributor list; an ID that matches no contributor adds no assets.
-              Accepts up to 200 IDs, as repeated `contributor_ids` values or comma-delimited
-              in one value.
+          contributor_id: Return only assets uploaded by this user — an asset's `contributor_id` or the
+              `id` of an entry in the library's contributor list, not a name. An ID that
+              matches no contributor returns no assets.
 
           include: Opt-in expansion fields. Supported values: `metadata` (camera/EXIF/GPS and
               location names), `faces`, `bodies` (people found without a face record),
@@ -592,7 +586,7 @@ class AsyncSearchResource(AsyncAPIResource):
               `person_ids`; convert date phrases like 'in 2023' into ISO 8601 bounds on
               `local_datetime_after`/`local_datetime_before` (here, `2023-01-01` and
               `2024-01-01`). None of those belong in `query`. To filter by who uploaded the
-              asset, resolve contributor names to IDs and pass them as `contributor_ids`.
+              asset, resolve the contributor's name to an ID and pass it as `contributor_id`.
 
           radius: Radius of the `center` location filter, in meters (greater than 0, at most
               50,000). Supply with `center`. Mutually exclusive with `bbox`.
@@ -624,7 +618,7 @@ class AsyncSearchResource(AsyncAPIResource):
                         "asset_id": asset_id,
                         "bbox": bbox,
                         "center": center,
-                        "contributor_ids": contributor_ids,
+                        "contributor_id": contributor_id,
                         "include": include,
                         "library_id": library_id,
                         "limit": limit,
@@ -652,7 +646,7 @@ class AsyncSearchResource(AsyncAPIResource):
         asset_id: Optional[str] | Omit = omit,
         bbox: Optional[str] | Omit = omit,
         center: Optional[str] | Omit = omit,
-        contributor_ids: Optional[SequenceNotStr[str]] | Omit = omit,
+        contributor_id: Optional[str] | Omit = omit,
         image: Optional[FileTypes] | Omit = omit,
         library_id: Optional[str] | Omit = omit,
         limit: int | Omit = omit,
@@ -722,11 +716,9 @@ class AsyncSearchResource(AsyncAPIResource):
               numbers `longitude,latitude`, e.g. `-77.05,38.95`. Supply with `radius`.
               Mutually exclusive with `bbox`.
 
-          contributor_ids: Return only assets uploaded by any of these users (a union: each asset has one
-              uploader). Pass an asset's `contributor_id`, or the `id` of an entry in the
-              library's contributor list; an ID that matches no contributor adds no assets.
-              Accepts up to 200 IDs, as repeated `contributor_ids` values or comma-delimited
-              in one value.
+          contributor_id: Return only assets uploaded by this user — an asset's `contributor_id` or the
+              `id` of an entry in the library's contributor list, not a name. An ID that
+              matches no contributor returns no assets.
 
           image: Image to search by; finds visually similar photos. When `query` is also
               provided, both the text and the image count toward relevance. At most 25 MiB.
@@ -800,7 +792,7 @@ class AsyncSearchResource(AsyncAPIResource):
                 "asset_id": asset_id,
                 "bbox": bbox,
                 "center": center,
-                "contributor_ids": contributor_ids,
+                "contributor_id": contributor_id,
                 "image": image,
                 "library_id": library_id,
                 "limit": limit,
