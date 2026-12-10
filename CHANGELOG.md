@@ -1,5 +1,16 @@
 # Changelog
 
+## [0.196.0](https://github.com/gumnut-ai/photos-sdk-python/compare/v0.195.0...v0.196.0) (2026-12-10)
+
+
+### Features
+
+* **api:** api update ([a7ab8ce](https://github.com/gumnut-ai/photos-sdk-python/commit/a7ab8cebe32f6794424acbebdbba658857a2e42e))
+* **api:** api update ([3485124](https://github.com/gumnut-ai/photos-sdk-python/commit/34851247d95715d20f08758da4a38b2273d86395))
+* **api:** api update ([02a2797](https://github.com/gumnut-ai/photos-sdk-python/commit/02a2797e5f803db0dd712b3418a37141602665f0))
+* **api:** api update ([d0ca200](https://github.com/gumnut-ai/photos-sdk-python/commit/d0ca200fd3dd014975cf2bcc7a4a4abaa80484fb))
+* **api:** map album link and member methods ([a7ab8ce](https://github.com/gumnut-ai/photos-sdk-python/commit/a7ab8cebe32f6794424acbebdbba658857a2e42e))
+
 ## [0.195.0](https://github.com/gumnut-ai/photos-sdk-python/compare/v0.194.0...v0.195.0) (2026-12-09)
 
 ### ⚠ BREAKING CHANGES
