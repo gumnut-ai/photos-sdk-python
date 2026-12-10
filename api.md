@@ -127,6 +127,44 @@ Methods:
 - <code title="post /api/albums/{album_id}/assets">client.albums.assets_associations.<a href="./src/gumnut/resources/albums/assets_associations.py">add</a>(album_id, \*\*<a href="src/gumnut/types/albums/assets_association_add_params.py">params</a>) -> <a href="./src/gumnut/types/albums/assets_association_add_response.py">AssetsAssociationAddResponse</a></code>
 - <code title="delete /api/albums/{album_id}/assets">client.albums.assets_associations.<a href="./src/gumnut/resources/albums/assets_associations.py">remove</a>(album_id, \*\*<a href="src/gumnut/types/albums/assets_association_remove_params.py">params</a>) -> <a href="./src/gumnut/types/albums/assets_association_remove_response.py">AssetsAssociationRemoveResponse</a></code>
 
+## Link
+
+Types:
+
+```python
+from gumnut.types.albums import (
+    AlbumLinkJoinResponse,
+    AlbumLinkPreviewResponse,
+    AlbumLinkResponse,
+    AlbumLinkSettings,
+)
+```
+
+Methods:
+
+- <code title="post /api/albums/{album_id}/link">client.albums.link.<a href="./src/gumnut/resources/albums/link.py">create</a>(album_id) -> <a href="./src/gumnut/types/albums/album_link_response.py">AlbumLinkResponse</a></code>
+- <code title="get /api/albums/{album_id}/link">client.albums.link.<a href="./src/gumnut/resources/albums/link.py">retrieve</a>(album_id) -> <a href="./src/gumnut/types/albums/album_link_response.py">AlbumLinkResponse</a></code>
+- <code title="patch /api/albums/{album_id}/link">client.albums.link.<a href="./src/gumnut/resources/albums/link.py">update</a>(album_id, \*\*<a href="src/gumnut/types/albums/link_update_params.py">params</a>) -> <a href="./src/gumnut/types/albums/album_link_response.py">AlbumLinkResponse</a></code>
+- <code title="post /api/albums/{album_id}/link/join">client.albums.link.<a href="./src/gumnut/resources/albums/link.py">join</a>(album_id, \*\*<a href="src/gumnut/types/albums/link_join_params.py">params</a>) -> <a href="./src/gumnut/types/albums/album_link_join_response.py">AlbumLinkJoinResponse</a></code>
+- <code title="post /api/albums/{album_id}/link/preview">client.albums.link.<a href="./src/gumnut/resources/albums/link.py">preview</a>(album_id, \*\*<a href="src/gumnut/types/albums/link_preview_params.py">params</a>) -> <a href="./src/gumnut/types/albums/album_link_preview_response.py">AlbumLinkPreviewResponse</a></code>
+- <code title="post /api/albums/{album_id}/link/reset">client.albums.link.<a href="./src/gumnut/resources/albums/link.py">reset</a>(album_id) -> <a href="./src/gumnut/types/albums/album_link_response.py">AlbumLinkResponse</a></code>
+
+## Members
+
+Types:
+
+```python
+from gumnut.types.albums import AlbumMemberPage, AlbumMemberResponse, AlbumMembershipResponse
+```
+
+Methods:
+
+- <code title="patch /api/albums/{album_id}/members/{user_id}">client.albums.members.<a href="./src/gumnut/resources/albums/members.py">update</a>(user_id, \*, album_id, \*\*<a href="src/gumnut/types/albums/member_update_params.py">params</a>) -> <a href="./src/gumnut/types/albums/album_membership_response.py">AlbumMembershipResponse</a></code>
+- <code title="get /api/albums/{album_id}/members">client.albums.members.<a href="./src/gumnut/resources/albums/members.py">list</a>(album_id, \*\*<a href="src/gumnut/types/albums/member_list_params.py">params</a>) -> <a href="./src/gumnut/types/albums/album_member_response.py">SyncCursorPage[AlbumMemberResponse]</a></code>
+- <code title="post /api/albums/{album_id}/leave">client.albums.members.<a href="./src/gumnut/resources/albums/members.py">leave</a>(album_id) -> None</code>
+- <code title="delete /api/albums/{album_id}/members/{user_id}">client.albums.members.<a href="./src/gumnut/resources/albums/members.py">remove</a>(user_id, \*, album_id, \*\*<a href="src/gumnut/types/albums/member_remove_params.py">params</a>) -> None</code>
+- <code title="post /api/albums/{album_id}/stop-sharing">client.albums.members.<a href="./src/gumnut/resources/albums/members.py">stop_sharing</a>(album_id) -> None</code>
+
 # AlbumAssets
 
 Types:

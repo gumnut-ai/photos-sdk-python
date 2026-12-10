@@ -116,9 +116,10 @@ class AssetResponse(BaseModel):
     """File/provenance scalars describing the uploaded _file_ (not its content).
 
     Returned only when requested via `include=file_data`; the whole object is `null`
-    otherwise. When present, every field carries its real value — `checksum_sha1` is
-    the lone exception (`null` for legacy rows that never had a SHA-1). This nested
-    object is the home for the file/provenance group.
+    otherwise. When present, every field carries its real value, except that
+    `checksum_sha1` is `null` for legacy rows that never had a SHA-1 and the device
+    identifiers are `null` for a shared-album guest. This nested object is the home
+    for the file/provenance group.
     """
 
     height: Optional[int] = None

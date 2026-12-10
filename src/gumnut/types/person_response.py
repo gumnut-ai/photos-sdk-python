@@ -19,11 +19,19 @@ class PersonResponse(BaseModel):
     created_at: datetime
     """When this person record was created"""
 
-    is_favorite: bool
-    """Whether this person is marked as a favorite"""
+    is_favorite: Optional[bool] = None
+    """Whether this person is marked as a favorite.
+
+    Null for a caller who reaches it only through a shared album (in the Gumnut app,
+    a `guest` library).
+    """
 
     is_hidden: bool
-    """Whether this person should be hidden from the UI"""
+    """Whether this person should be hidden from the UI.
+
+    Hidden people are never returned to a caller who reaches it only through a
+    shared album (in the Gumnut app, a `guest` library).
+    """
 
     updated_at: datetime
     """When this person record was last updated"""
@@ -58,4 +66,8 @@ class PersonResponse(BaseModel):
     """
 
     thumbnail_face_id: Optional[str] = None
-    """ID of the face resource used as this person's thumbnail"""
+    """ID of the face resource used as this person's thumbnail.
+
+    For a caller who reaches it only through a shared album (in the Gumnut app, a
+    `guest` library), null unless that face is on a photo in the album being listed.
+    """

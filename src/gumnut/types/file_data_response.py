@@ -12,9 +12,10 @@ class FileDataResponse(BaseModel):
     """File/provenance scalars describing the uploaded *file* (not its content).
 
     Returned only when requested via `include=file_data`; the whole object is
-    `null` otherwise. When present, every field carries its real value —
-    `checksum_sha1` is the lone exception (`null` for legacy rows that never
-    had a SHA-1). This nested object is the home for the file/provenance group.
+    `null` otherwise. When present, every field carries its real value, except
+    that `checksum_sha1` is `null` for legacy rows that never had a SHA-1 and
+    the device identifiers are `null` for a shared-album guest. This nested
+    object is the home for the file/provenance group.
     """
 
     checksum: str
@@ -23,11 +24,19 @@ class FileDataResponse(BaseModel):
     integrity.
     """
 
-    device_asset_id: str
-    """Original asset identifier from the device that uploaded this asset."""
+    device_asset_id: Optional[str] = None
+    """Original asset identifier from the device that uploaded this asset.
 
-    device_id: str
-    """Identifier of the device that uploaded this asset."""
+    Null for a caller who reaches it only through a shared album (in the Gumnut app,
+    a `guest` library).
+    """
+
+    device_id: Optional[str] = None
+    """Identifier of the device that uploaded this asset.
+
+    Null for a caller who reaches it only through a shared album (in the Gumnut app,
+    a `guest` library).
+    """
 
     file_created_at: datetime
     """When the file was created on the uploading device."""

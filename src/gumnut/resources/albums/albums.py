@@ -7,7 +7,23 @@ from typing_extensions import Literal
 
 import httpx
 
+from .link import (
+    LinkResource,
+    AsyncLinkResource,
+    LinkResourceWithRawResponse,
+    AsyncLinkResourceWithRawResponse,
+    LinkResourceWithStreamingResponse,
+    AsyncLinkResourceWithStreamingResponse,
+)
 from ...types import album_list_params, album_create_params, album_update_params
+from .members import (
+    MembersResource,
+    AsyncMembersResource,
+    MembersResourceWithRawResponse,
+    AsyncMembersResourceWithRawResponse,
+    MembersResourceWithStreamingResponse,
+    AsyncMembersResourceWithStreamingResponse,
+)
 from ..._types import Body, Omit, Query, Headers, NotGiven, SequenceNotStr, omit, not_given
 from ..._utils import path_template, maybe_transform, async_maybe_transform
 from ..._compat import cached_property
@@ -41,6 +57,22 @@ class AlbumsResource(SyncAPIResource):
     def assets_associations(self) -> AssetsAssociationsResource:
         """User-curated collections of assets."""
         return AssetsAssociationsResource(self._client)
+
+    @cached_property
+    def link(self) -> LinkResource:
+        """First-party session only.
+
+        Anyone who can read an album gets its shared link; people who manage the album's sharing create it, change its settings and reset its URL. Signed-in recipients preview and join with the secret from the link in the POST body. API keys and delegated OAuth credentials cannot call these methods.
+        """
+        return LinkResource(self._client)
+
+    @cached_property
+    def members(self) -> MembersResource:
+        """First-party session only.
+
+        People who manage an album's sharing list its members, change their roles, remove them, or stop sharing the album; members leave an album they joined. API keys and delegated OAuth credentials cannot call these methods.
+        """
+        return MembersResource(self._client)
 
     @cached_property
     def with_raw_response(self) -> AlbumsResourceWithRawResponse:
@@ -447,6 +479,22 @@ class AsyncAlbumsResource(AsyncAPIResource):
     def assets_associations(self) -> AsyncAssetsAssociationsResource:
         """User-curated collections of assets."""
         return AsyncAssetsAssociationsResource(self._client)
+
+    @cached_property
+    def link(self) -> AsyncLinkResource:
+        """First-party session only.
+
+        Anyone who can read an album gets its shared link; people who manage the album's sharing create it, change its settings and reset its URL. Signed-in recipients preview and join with the secret from the link in the POST body. API keys and delegated OAuth credentials cannot call these methods.
+        """
+        return AsyncLinkResource(self._client)
+
+    @cached_property
+    def members(self) -> AsyncMembersResource:
+        """First-party session only.
+
+        People who manage an album's sharing list its members, change their roles, remove them, or stop sharing the album; members leave an album they joined. API keys and delegated OAuth credentials cannot call these methods.
+        """
+        return AsyncMembersResource(self._client)
 
     @cached_property
     def with_raw_response(self) -> AsyncAlbumsResourceWithRawResponse:
@@ -877,6 +925,22 @@ class AlbumsResourceWithRawResponse:
         """User-curated collections of assets."""
         return AssetsAssociationsResourceWithRawResponse(self._albums.assets_associations)
 
+    @cached_property
+    def link(self) -> LinkResourceWithRawResponse:
+        """First-party session only.
+
+        Anyone who can read an album gets its shared link; people who manage the album's sharing create it, change its settings and reset its URL. Signed-in recipients preview and join with the secret from the link in the POST body. API keys and delegated OAuth credentials cannot call these methods.
+        """
+        return LinkResourceWithRawResponse(self._albums.link)
+
+    @cached_property
+    def members(self) -> MembersResourceWithRawResponse:
+        """First-party session only.
+
+        People who manage an album's sharing list its members, change their roles, remove them, or stop sharing the album; members leave an album they joined. API keys and delegated OAuth credentials cannot call these methods.
+        """
+        return MembersResourceWithRawResponse(self._albums.members)
+
 
 class AsyncAlbumsResourceWithRawResponse:
     def __init__(self, albums: AsyncAlbumsResource) -> None:
@@ -908,6 +972,22 @@ class AsyncAlbumsResourceWithRawResponse:
     def assets_associations(self) -> AsyncAssetsAssociationsResourceWithRawResponse:
         """User-curated collections of assets."""
         return AsyncAssetsAssociationsResourceWithRawResponse(self._albums.assets_associations)
+
+    @cached_property
+    def link(self) -> AsyncLinkResourceWithRawResponse:
+        """First-party session only.
+
+        Anyone who can read an album gets its shared link; people who manage the album's sharing create it, change its settings and reset its URL. Signed-in recipients preview and join with the secret from the link in the POST body. API keys and delegated OAuth credentials cannot call these methods.
+        """
+        return AsyncLinkResourceWithRawResponse(self._albums.link)
+
+    @cached_property
+    def members(self) -> AsyncMembersResourceWithRawResponse:
+        """First-party session only.
+
+        People who manage an album's sharing list its members, change their roles, remove them, or stop sharing the album; members leave an album they joined. API keys and delegated OAuth credentials cannot call these methods.
+        """
+        return AsyncMembersResourceWithRawResponse(self._albums.members)
 
 
 class AlbumsResourceWithStreamingResponse:
@@ -941,6 +1021,22 @@ class AlbumsResourceWithStreamingResponse:
         """User-curated collections of assets."""
         return AssetsAssociationsResourceWithStreamingResponse(self._albums.assets_associations)
 
+    @cached_property
+    def link(self) -> LinkResourceWithStreamingResponse:
+        """First-party session only.
+
+        Anyone who can read an album gets its shared link; people who manage the album's sharing create it, change its settings and reset its URL. Signed-in recipients preview and join with the secret from the link in the POST body. API keys and delegated OAuth credentials cannot call these methods.
+        """
+        return LinkResourceWithStreamingResponse(self._albums.link)
+
+    @cached_property
+    def members(self) -> MembersResourceWithStreamingResponse:
+        """First-party session only.
+
+        People who manage an album's sharing list its members, change their roles, remove them, or stop sharing the album; members leave an album they joined. API keys and delegated OAuth credentials cannot call these methods.
+        """
+        return MembersResourceWithStreamingResponse(self._albums.members)
+
 
 class AsyncAlbumsResourceWithStreamingResponse:
     def __init__(self, albums: AsyncAlbumsResource) -> None:
@@ -972,3 +1068,19 @@ class AsyncAlbumsResourceWithStreamingResponse:
     def assets_associations(self) -> AsyncAssetsAssociationsResourceWithStreamingResponse:
         """User-curated collections of assets."""
         return AsyncAssetsAssociationsResourceWithStreamingResponse(self._albums.assets_associations)
+
+    @cached_property
+    def link(self) -> AsyncLinkResourceWithStreamingResponse:
+        """First-party session only.
+
+        Anyone who can read an album gets its shared link; people who manage the album's sharing create it, change its settings and reset its URL. Signed-in recipients preview and join with the secret from the link in the POST body. API keys and delegated OAuth credentials cannot call these methods.
+        """
+        return AsyncLinkResourceWithStreamingResponse(self._albums.link)
+
+    @cached_property
+    def members(self) -> AsyncMembersResourceWithStreamingResponse:
+        """First-party session only.
+
+        People who manage an album's sharing list its members, change their roles, remove them, or stop sharing the album; members leave an album they joined. API keys and delegated OAuth credentials cannot call these methods.
+        """
+        return AsyncMembersResourceWithStreamingResponse(self._albums.members)

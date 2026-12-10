@@ -32,7 +32,7 @@ class AlbumResponse(BaseModel):
     """The caller's role in this album.
 
     For a library member it is at least their library role. In the Gumnut app, when
-    listing albums, a role they hold on this album alone can raise it.
+    listing or fetching albums, a role they hold on this album alone can raise it.
     """
 
     updated_at: datetime

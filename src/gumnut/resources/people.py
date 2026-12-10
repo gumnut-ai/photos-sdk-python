@@ -291,7 +291,9 @@ class PeopleResource(SyncAPIResource):
 
         Args:
           album_id: Return only people who appear in at least one asset of this album, by a face or
-              a body linked to them. Useful for 'who is in this album?'.
+              a body linked to them. Useful for 'who is in this album?'. Each person's
+              `asset_count`, and the `asset_count_*` sorts, then count only the album's
+              photos.
 
           asset_id: Return only people in this asset, by a face or a body linked to them. Useful for
               'who is in this photo?'.
@@ -766,7 +768,9 @@ class AsyncPeopleResource(AsyncAPIResource):
 
         Args:
           album_id: Return only people who appear in at least one asset of this album, by a face or
-              a body linked to them. Useful for 'who is in this album?'.
+              a body linked to them. Useful for 'who is in this album?'. Each person's
+              `asset_count`, and the `asset_count_*` sorts, then count only the album's
+              photos.
 
           asset_id: Return only people in this asset, by a face or a body linked to them. Useful for
               'who is in this photo?'.
