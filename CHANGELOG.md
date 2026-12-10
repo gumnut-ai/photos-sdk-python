@@ -2,14 +2,32 @@
 
 ## [0.196.0](https://github.com/gumnut-ai/photos-sdk-python/compare/v0.195.0...v0.196.0) (2026-12-10)
 
+### ⚠ BREAKING CHANGES
+
+* **assets, search:** the `contributor_ids` argument, added in 0.195.0, is removed from `assets.list()`, `assets.counts()`, `assets.cluster_by_geo()`, `search.search()` and `search.search_assets()`. Use the new singular `contributor_id` instead (see Features): an asset has one uploader, so the filter takes one user ID, like `album_id`. Passing `contributor_ids` now raises `TypeError`, and type checkers flag it. ([3485124](https://github.com/gumnut-ai/photos-sdk-python/commit/34851247d95715d20f08758da4a38b2273d86395))
+* **people, assets:** `PersonResponse.is_favorite` is now `Optional[bool]`, and `FileDataResponse.device_id` and `FileDataResponse.device_asset_id` are now `Optional[str]`. They are `None` for a caller who reaches the person or asset only through a shared album (in the Gumnut app, a `guest` library). Type checkers flag code that uses them without checking for `None`. ([a7ab8ce](https://github.com/gumnut-ai/photos-sdk-python/commit/a7ab8cebe32f6794424acbebdbba658857a2e42e))
 
 ### Features
 
-* **api:** api update ([a7ab8ce](https://github.com/gumnut-ai/photos-sdk-python/commit/a7ab8cebe32f6794424acbebdbba658857a2e42e))
-* **api:** api update ([3485124](https://github.com/gumnut-ai/photos-sdk-python/commit/34851247d95715d20f08758da4a38b2273d86395))
-* **api:** api update ([02a2797](https://github.com/gumnut-ai/photos-sdk-python/commit/02a2797e5f803db0dd712b3418a37141602665f0))
-* **api:** api update ([d0ca200](https://github.com/gumnut-ai/photos-sdk-python/commit/d0ca200fd3dd014975cf2bcc7a4a4abaa80484fb))
-* **api:** map album link and member methods ([a7ab8ce](https://github.com/gumnut-ai/photos-sdk-python/commit/a7ab8cebe32f6794424acbebdbba658857a2e42e))
+* **albums:** new `albums.link` methods manage an album's shared link. `retrieve()` returns the link: anyone who can read the album gets it while it is on and unexpired, and people who manage the album's sharing get it in any state, with its `settings`. `create()` creates it (on, adding photos allowed, no expiry), or returns the existing link unchanged. `update()` turns it on or off with `link_enabled`, allows adding photos with `add_photos_enabled`, and sets or removes `expires_at`; turning it off and on keeps its URL. `reset()` gives it a new URL: the old one stops working at once, and people who already joined keep their access. `preview()` and `join()` take the `secret` from the link's URL fragment: `preview()` returns the album, its library and the role joining would give, and `join()` admits the caller, or returns their unchanged access, so retrying is safe. ([a7ab8ce](https://github.com/gumnut-ai/photos-sdk-python/commit/a7ab8cebe32f6794424acbebdbba658857a2e42e))
+* **albums:** new `albums.members` methods manage who has joined an album. `list()`, for people who manage the album's sharing, returns each member's album `role`, its `role_source`, their `library_role` and the number of live photos and videos they added, as a `SyncCursorPage[AlbumMemberResponse]` (an `AsyncPaginator` on the async client) that pages on `starting_after_id`. `update()` sets a member's role by hand (`role_source="manual"` with a `role`), or sets it back to following the link (`role_source="link"`). `remove()` ends a member's access; pass `reset_link=True` to also give the link a new URL, since a removed member could otherwise rejoin with it. `leave()` ends the caller's own membership, and `stop_sharing()` removes every member, turns the link off and gives it a new URL in one step. Removing or leaving again changes nothing, and none of these change anyone's library access. ([a7ab8ce](https://github.com/gumnut-ai/photos-sdk-python/commit/a7ab8cebe32f6794424acbebdbba658857a2e42e))
+* **albums:** the `albums.link` and `albums.members` methods need a first-party Gumnut app session. API keys and delegated OAuth access tokens can't call them: the API rejects them with 403, which the SDK raises as `PermissionDeniedError`. ([a7ab8ce](https://github.com/gumnut-ai/photos-sdk-python/commit/a7ab8cebe32f6794424acbebdbba658857a2e42e))
+* **assets, search:** `assets.list()`, `assets.counts()`, `assets.cluster_by_geo()`, `search.search()` and `search.search_assets()` take a new optional `contributor_id` argument that returns only assets uploaded by that user. Pass an asset's `contributor_id` or the `id` of a `contributors.list()` entry, not a name; an ID that matches no contributor returns no assets. ([3485124](https://github.com/gumnut-ai/photos-sdk-python/commit/34851247d95715d20f08758da4a38b2273d86395))
+
+### Documentation
+
+* **people:** the `people.list()` `album_id` docstring now says that each person's `asset_count`, and the `asset_count_*` sorts, count only the album's photos (see API behavior below). ([a7ab8ce](https://github.com/gumnut-ai/photos-sdk-python/commit/a7ab8cebe32f6794424acbebdbba658857a2e42e))
+* **people:** the `PersonResponse.is_hidden` and `PersonResponse.thumbnail_face_id` docstrings describe what a caller who reaches people only through a shared album gets: hidden people are never returned to them, and `thumbnail_face_id` is `None` unless that face is on a photo in the album being listed. ([a7ab8ce](https://github.com/gumnut-ai/photos-sdk-python/commit/a7ab8cebe32f6794424acbebdbba658857a2e42e))
+* **albums:** the `AlbumResponse.role` docstring now says that in the Gumnut app, a role the caller holds on the album alone can raise it when fetching an album, not only when listing albums. ([a7ab8ce](https://github.com/gumnut-ai/photos-sdk-python/commit/a7ab8cebe32f6794424acbebdbba658857a2e42e))
+* **contributors:** the `contributors.list()` docstring now says to pass an entry's `id` as `contributor_id`, and the `search.search()` `query` docstring says to filter by uploader with `contributor_id` rather than in the query text. ([3485124](https://github.com/gumnut-ai/photos-sdk-python/commit/34851247d95715d20f08758da4a38b2273d86395))
+
+### API behavior
+
+These come from the API, not this release, and apply to every SDK version:
+
+* `people.list()` with `album_id` now counts only that album's photos in each person's `asset_count` and in the `asset_count_*` sorts, for every caller.
+* In the Gumnut app, someone who joined a shared album but has no access to its library can now read that album's photos, people and contributors. They get the narrowed values described above.
+* The API no longer accepts `contributor_ids`. Upgrade to this release and pass `contributor_id` instead.
 
 ## [0.195.0](https://github.com/gumnut-ai/photos-sdk-python/compare/v0.194.0...v0.195.0) (2026-12-09)
 
