@@ -382,7 +382,7 @@ wheels = [
 
 [[package]]
 name = "gumnut-sdk"
-version = "0.196.0"
+version = "0.197.0"
 source = { editable = "." }
 dependencies = [
     { name = "anyio" },
