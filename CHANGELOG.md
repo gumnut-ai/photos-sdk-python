@@ -2,10 +2,15 @@
 
 ## [0.197.0](https://github.com/gumnut-ai/photos-sdk-python/compare/v0.196.0...v0.197.0) (2026-12-11)
 
+### Documentation
 
-### Features
+* **assets:** the `album_id` docstring of `assets.create()` and `AssetCreateParams` now says that in a first-party Gumnut app session, an album Contributor or Collaborator can upload into the album without write access to its library, and that `library_id` must then name the album's library. ([3adac49](https://github.com/gumnut-ai/photos-sdk-python/commit/3adac4968640dcd7d5be27781cfc65fe42f42a5d))
 
-* **api:** api update ([3adac49](https://github.com/gumnut-ai/photos-sdk-python/commit/3adac4968640dcd7d5be27781cfc65fe42f42a5d))
+### API behavior
+
+These come from the API, not this release, and apply to every SDK version:
+
+* Uploading into an album through `assets.create()` with an API key or delegated OAuth token is unchanged: it still needs write access to the album's library.
 
 ## [0.196.0](https://github.com/gumnut-ai/photos-sdk-python/compare/v0.195.0...v0.196.0) (2026-12-10)
 
