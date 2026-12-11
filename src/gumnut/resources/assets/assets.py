@@ -154,7 +154,9 @@ class AssetsResource(SyncAPIResource):
           album_id: Album to add the uploaded asset to. The album must be live and in the upload's
               library, or the request is refused with 404 and nothing is stored. When given,
               the asset is in the album when the request succeeds, including when the upload
-              deduplicates to an existing asset.
+              deduplicates to an existing asset. In a first-party Gumnut app session, an album
+              Contributor or Collaborator can upload into the album without write access to
+              its library; `library_id` must then name the album's library.
 
           library_id: Library to upload into. For an all-library credential, omit to use the account's
               sole live library or create a fresh default when there are no live libraries;
@@ -1334,7 +1336,9 @@ class AsyncAssetsResource(AsyncAPIResource):
           album_id: Album to add the uploaded asset to. The album must be live and in the upload's
               library, or the request is refused with 404 and nothing is stored. When given,
               the asset is in the album when the request succeeds, including when the upload
-              deduplicates to an existing asset.
+              deduplicates to an existing asset. In a first-party Gumnut app session, an album
+              Contributor or Collaborator can upload into the album without write access to
+              its library; `library_id` must then name the album's library.
 
           library_id: Library to upload into. For an all-library credential, omit to use the account's
               sole live library or create a fresh default when there are no live libraries;
