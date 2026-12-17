@@ -105,6 +105,7 @@ class AssetsResource(SyncAPIResource):
         device_id: str,
         file_created_at: Union[str, datetime],
         file_modified_at: Union[str, datetime],
+        respect_exclusions: bool | Omit = omit,
         album_id: Optional[str] | Omit = omit,
         library_id: Optional[str] | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
@@ -150,6 +151,10 @@ class AssetsResource(SyncAPIResource):
 
           file_modified_at: When the file was last modified on the uploading device, as an ISO 8601
               datetime.
+
+          respect_exclusions: When true, refuse an exact original previously moved out or permanently deleted
+              in a library with backup exclusions enabled (409). When omitted or false, a
+              successful upload adds the file back and clears its exclusion.
 
           album_id: Album to add the uploaded asset to. The album must be live and in the upload's
               library, or the request is refused with 404 and nothing is stored. When given,
@@ -205,6 +210,9 @@ class AssetsResource(SyncAPIResource):
                 extra_body=extra_body,
                 timeout=timeout,
                 max_retries=0 if self._client.max_retries == DEFAULT_MAX_RETRIES else not_given,
+                query=maybe_transform(
+                    {"respect_exclusions": respect_exclusions}, asset_create_params.AssetCreateParams
+                ),
             ),
             cast_to=AssetResponse,
         )
@@ -478,9 +486,11 @@ class AssetsResource(SyncAPIResource):
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> DeletionResponse:
         """
-        Deletes the asset entirely — the database record, the stored file, and all
-        associated data (faces, album links, etc.). **Irreversible.** Moving the asset
-        to trash is the recoverable alternative.
+        Permanently deletes the asset record, stored file, faces and album links.
+        **Irreversible.** Moving the asset to trash is the recoverable alternative.
+        Libraries with backup exclusions enabled retain a record of each permanently
+        deleted original so backup can skip identical files until the original is added
+        again or the library is permanently deleted.
 
         To take an asset out of one album but keep it in the library, remove it from the
         album instead. Deleting an album does not delete its assets.
@@ -918,9 +928,11 @@ class AssetsResource(SyncAPIResource):
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> DeletionResponse:
         """
-        Hard-deletes each specified asset — the database record, the stored file, and
-        all associated data (faces, album links, etc.). **Irreversible.** Moving assets
-        to trash is the recoverable alternative.
+        Hard-deletes each specified asset — the database record, the stored file, faces
+        and album links. **Irreversible.** Moving assets to trash is the recoverable
+        alternative. Libraries with backup exclusions enabled retain a record of each
+        permanently deleted original so backup can skip identical files until the
+        original is added again or the library is permanently deleted.
 
         Args:
           ids: Asset IDs (each with the `asset_` prefix) to operate on. Up to 200 ids per
@@ -963,7 +975,10 @@ class AssetsResource(SyncAPIResource):
     ) -> DeletionResponse:
         """
         Permanently deletes every trashed asset and its associated stored data from the
-        caller's library. **Irreversible**.
+        caller's library. **Irreversible**. Libraries with backup exclusions enabled
+        retain a record of each permanently deleted original so backup can skip
+        identical files until the original is added again or the library is permanently
+        deleted.
 
         Args:
           library_id: Library whose trashed assets to permanently delete. Optional if the user has a
@@ -1007,7 +1022,9 @@ class AssetsResource(SyncAPIResource):
         files. The caller must own the source library and either own the destination
         library or be a collaborator on it. A scoped credential must cover both
         libraries and allow both `delete_permanently` and `write`. Moved assets leave
-        the source library's albums, people, and stacks.
+        the source library's albums, people, and stacks. If backup exclusions are
+        enabled in the source, backup requests that respect exclusions skip those
+        originals there. A move clears matching destination exclusions.
 
         Returns 200 with one result per asset even when some assets could not be moved.
         Each result describes the asset's state when the request ran, so repeating a
@@ -1113,7 +1130,10 @@ class AssetsResource(SyncAPIResource):
 
         Trashed assets are excluded from default
         list/search results and are purged after the configured retention window.
-        **Reversible** by restoring the assets until purge.
+        **Reversible** by restoring the assets until purge. Libraries with backup
+        exclusions enabled retain a record of each permanently deleted original so
+        backup can skip identical files until the original is added again or the library
+        is permanently deleted.
 
         To trash an entire library at once instead of enumerating asset IDs, move the
         library to trash.
@@ -1287,6 +1307,7 @@ class AsyncAssetsResource(AsyncAPIResource):
         device_id: str,
         file_created_at: Union[str, datetime],
         file_modified_at: Union[str, datetime],
+        respect_exclusions: bool | Omit = omit,
         album_id: Optional[str] | Omit = omit,
         library_id: Optional[str] | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
@@ -1332,6 +1353,10 @@ class AsyncAssetsResource(AsyncAPIResource):
 
           file_modified_at: When the file was last modified on the uploading device, as an ISO 8601
               datetime.
+
+          respect_exclusions: When true, refuse an exact original previously moved out or permanently deleted
+              in a library with backup exclusions enabled (409). When omitted or false, a
+              successful upload adds the file back and clears its exclusion.
 
           album_id: Album to add the uploaded asset to. The album must be live and in the upload's
               library, or the request is refused with 404 and nothing is stored. When given,
@@ -1387,6 +1412,9 @@ class AsyncAssetsResource(AsyncAPIResource):
                 extra_body=extra_body,
                 timeout=timeout,
                 max_retries=0 if self._client.max_retries == DEFAULT_MAX_RETRIES else not_given,
+                query=await async_maybe_transform(
+                    {"respect_exclusions": respect_exclusions}, asset_create_params.AssetCreateParams
+                ),
             ),
             cast_to=AssetResponse,
         )
@@ -1660,9 +1688,11 @@ class AsyncAssetsResource(AsyncAPIResource):
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> DeletionResponse:
         """
-        Deletes the asset entirely — the database record, the stored file, and all
-        associated data (faces, album links, etc.). **Irreversible.** Moving the asset
-        to trash is the recoverable alternative.
+        Permanently deletes the asset record, stored file, faces and album links.
+        **Irreversible.** Moving the asset to trash is the recoverable alternative.
+        Libraries with backup exclusions enabled retain a record of each permanently
+        deleted original so backup can skip identical files until the original is added
+        again or the library is permanently deleted.
 
         To take an asset out of one album but keep it in the library, remove it from the
         album instead. Deleting an album does not delete its assets.
@@ -2102,9 +2132,11 @@ class AsyncAssetsResource(AsyncAPIResource):
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> DeletionResponse:
         """
-        Hard-deletes each specified asset — the database record, the stored file, and
-        all associated data (faces, album links, etc.). **Irreversible.** Moving assets
-        to trash is the recoverable alternative.
+        Hard-deletes each specified asset — the database record, the stored file, faces
+        and album links. **Irreversible.** Moving assets to trash is the recoverable
+        alternative. Libraries with backup exclusions enabled retain a record of each
+        permanently deleted original so backup can skip identical files until the
+        original is added again or the library is permanently deleted.
 
         Args:
           ids: Asset IDs (each with the `asset_` prefix) to operate on. Up to 200 ids per
@@ -2149,7 +2181,10 @@ class AsyncAssetsResource(AsyncAPIResource):
     ) -> DeletionResponse:
         """
         Permanently deletes every trashed asset and its associated stored data from the
-        caller's library. **Irreversible**.
+        caller's library. **Irreversible**. Libraries with backup exclusions enabled
+        retain a record of each permanently deleted original so backup can skip
+        identical files until the original is added again or the library is permanently
+        deleted.
 
         Args:
           library_id: Library whose trashed assets to permanently delete. Optional if the user has a
@@ -2195,7 +2230,9 @@ class AsyncAssetsResource(AsyncAPIResource):
         files. The caller must own the source library and either own the destination
         library or be a collaborator on it. A scoped credential must cover both
         libraries and allow both `delete_permanently` and `write`. Moved assets leave
-        the source library's albums, people, and stacks.
+        the source library's albums, people, and stacks. If backup exclusions are
+        enabled in the source, backup requests that respect exclusions skip those
+        originals there. A move clears matching destination exclusions.
 
         Returns 200 with one result per asset even when some assets could not be moved.
         Each result describes the asset's state when the request ran, so repeating a
@@ -2301,7 +2338,10 @@ class AsyncAssetsResource(AsyncAPIResource):
 
         Trashed assets are excluded from default
         list/search results and are purged after the configured retention window.
-        **Reversible** by restoring the assets until purge.
+        **Reversible** by restoring the assets until purge. Libraries with backup
+        exclusions enabled retain a record of each permanently deleted original so
+        backup can skip identical files until the original is added again or the library
+        is permanently deleted.
 
         To trash an entire library at once instead of enumerating asset IDs, move the
         library to trash.

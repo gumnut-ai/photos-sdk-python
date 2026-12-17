@@ -49,6 +49,13 @@ class AssetCreateParams(TypedDict, total=False):
     datetime.
     """
 
+    respect_exclusions: bool
+    """
+    When true, refuse an exact original previously moved out or permanently deleted
+    in a library with backup exclusions enabled (409). When omitted or false, a
+    successful upload adds the file back and clears its exclusion.
+    """
+
     album_id: Optional[str]
     """Album to add the uploaded asset to.
 
