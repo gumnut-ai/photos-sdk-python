@@ -5,11 +5,11 @@
 ### Features
 
 * **assets** — `assets.check_existence(checksums=...)` now returns matching backup exclusions alongside `assets`, which still includes items in Trash. Match each entry in `response.exclusions` by its base64-encoded SHA-256 `checksum`, regardless of list order. An empty list means no exclusions matched. `None` means exclusions were not checked, as with older servers, SHA-1 checks and device ID checks. Only the library owner receives the removal `reason` (`"moved_out"` or `"deleted"`). Other readers get `None`. ([3824c6b](https://github.com/gumnut-ai/photos-sdk-python/commit/3824c6b9b28c1a879ef1056381213f1130b3b0f2))
-* **assets** — Pass `respect_exclusions=True` to `assets.create()` for automatic backups, even after an existence check. In a library with backup exclusions enabled, the server checks the original again at upload time. If `gumnut.ConflictError` has `exc.code == "backup_excluded"`, skip that file without retrying. Other 409 conflicts need separate handling. For an intentional upload, omit the flag or pass `False` to allow the file back and clear its exclusion on success. ([dd198dc](https://github.com/gumnut-ai/photos-sdk-python/commit/dd198dc9a31adfcae01b35f32f6197faaf0704ec))
+* **assets** — Pass `respect_exclusions=True` to `assets.create()` for automatic backups, even after an existence check. The server checks the original again at upload time. If `gumnut.ConflictError` has `exc.code == "backup_excluded"`, skip that file without retrying. Other 409 conflicts need separate handling. For an intentional upload, omit the flag or pass `False` to allow the file back and clear its exclusion on success. ([dd198dc](https://github.com/gumnut-ai/photos-sdk-python/commit/dd198dc9a31adfcae01b35f32f6197faaf0704ec))
 
 ### Documentation
 
-* **assets** — The move and deletion docstrings explain when a library with backup exclusions enabled records an original's removal. Moving a file out or permanently deleting it creates an exclusion. Sending it to Trash alone does not. Moving it into a library clears any matching exclusion there. ([dd198dc](https://github.com/gumnut-ai/photos-sdk-python/commit/dd198dc9a31adfcae01b35f32f6197faaf0704ec))
+* **assets** — The move and deletion docstrings explain how removals affect automatic backup. Moving a file out or permanently deleting it creates an exclusion. Sending it to Trash alone does not. Moving it into a library clears any matching exclusion there. ([dd198dc](https://github.com/gumnut-ai/photos-sdk-python/commit/dd198dc9a31adfcae01b35f32f6197faaf0704ec))
 
 ## [0.197.0](https://github.com/gumnut-ai/photos-sdk-python/compare/v0.196.0...v0.197.0) (2026-12-11)
 
