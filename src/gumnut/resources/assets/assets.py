@@ -576,7 +576,9 @@ class AssetsResource(SyncAPIResource):
         """
         Checks which assets exist in the user's library based on checksums or device
         identifiers. Provide exactly one of: checksums, checksum_sha1s, or (deviceId AND
-        deviceAssetIds). List parameters are limited to 5000 items.
+        deviceAssetIds). List parameters are limited to 5000 items. SHA-256 checks also
+        return matching backup exclusions in the same library. Match by checksum,
+        regardless of list order. Only the library owner receives removal reasons.
 
         Args:
           library_id: Library to check assets in. Optional if the user has a single live (non-trashed)
@@ -1780,7 +1782,9 @@ class AsyncAssetsResource(AsyncAPIResource):
         """
         Checks which assets exist in the user's library based on checksums or device
         identifiers. Provide exactly one of: checksums, checksum_sha1s, or (deviceId AND
-        deviceAssetIds). List parameters are limited to 5000 items.
+        deviceAssetIds). List parameters are limited to 5000 items. SHA-256 checks also
+        return matching backup exclusions in the same library. Match by checksum,
+        regardless of list order. Only the library owner receives removal reasons.
 
         Args:
           library_id: Library to check assets in. Optional if the user has a single live (non-trashed)
