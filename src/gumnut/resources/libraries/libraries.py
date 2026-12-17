@@ -105,6 +105,9 @@ class LibrariesResource(SyncAPIResource):
         existing records. Only create a new library when the user explicitly asks for a
         separate container.
 
+        Credentials restricted to selected libraries receive 403. Use a credential
+        scoped to all libraries for this operation.
+
         Args:
           name: Display name for the new library. Required; must not be blank. Surrounding
               whitespace is trimmed.
@@ -248,6 +251,9 @@ class LibrariesResource(SyncAPIResource):
         In the Gumnut app, the list also has a `guest` entry, after the others, for each
         library the user reaches only through albums they joined. API keys, OAuth tokens
         and MCP never get guest entries, and `state=trashed` never includes them.
+
+        Credentials restricted to selected libraries receive 403. Use a credential
+        scoped to all libraries for this operation.
 
         Args:
           state: Which set of libraries to return: `live` (default — excludes trashed), `trashed`
@@ -467,6 +473,9 @@ class AsyncLibrariesResource(AsyncAPIResource):
         existing records. Only create a new library when the user explicitly asks for a
         separate container.
 
+        Credentials restricted to selected libraries receive 403. Use a credential
+        scoped to all libraries for this operation.
+
         Args:
           name: Display name for the new library. Required; must not be blank. Surrounding
               whitespace is trimmed.
@@ -610,6 +619,9 @@ class AsyncLibrariesResource(AsyncAPIResource):
         In the Gumnut app, the list also has a `guest` entry, after the others, for each
         library the user reaches only through albums they joined. API keys, OAuth tokens
         and MCP never get guest entries, and `state=trashed` never includes them.
+
+        Credentials restricted to selected libraries receive 403. Use a credential
+        scoped to all libraries for this operation.
 
         Args:
           state: Which set of libraries to return: `live` (default — excludes trashed), `trashed`

@@ -78,8 +78,10 @@ class ContributorsResource(SyncAPIResource):
           album_id: List only the contributors of assets in this album — the album's `album_` ID —
               and count only those assets.
 
-          library_id: Library whose contributors to list. Optional if the user has a single live
-              (non-trashed) library; required when they have multiple.
+          library_id: Library whose contributors to list. With all-library scope, this ID is optional
+              for a single live (non-trashed) library and required for multiple live
+              libraries. With a credential restricted to selected libraries, always pass an
+              allowed ID or the request returns 403.
 
           limit: Maximum number of contributors to return per page (1–200). Defaults to 20.
 
@@ -171,8 +173,10 @@ class AsyncContributorsResource(AsyncAPIResource):
           album_id: List only the contributors of assets in this album — the album's `album_` ID —
               and count only those assets.
 
-          library_id: Library whose contributors to list. Optional if the user has a single live
-              (non-trashed) library; required when they have multiple.
+          library_id: Library whose contributors to list. With all-library scope, this ID is optional
+              for a single live (non-trashed) library and required for multiple live
+              libraries. With a credential restricted to selected libraries, always pass an
+              allowed ID or the request returns 403.
 
           limit: Maximum number of contributors to return per page (1–200). Defaults to 20.
 

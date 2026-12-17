@@ -122,8 +122,10 @@ class AlbumsResource(SyncAPIResource):
         Args:
           description: Optional free-form description shown alongside the album name.
 
-          library_id: Library to create the album in. Optional if the user has a single live
-              (non-trashed) library; required when they have multiple.
+          library_id: Library to create the album in. With all-library scope, this ID is optional for
+              a single live (non-trashed) library and required for multiple live libraries.
+              With a credential restricted to selected libraries, always pass an allowed ID or
+              the request returns 403.
 
           name: Display name for the new album. Optional; callers that need to name an album can
               set it here or by updating the album after creation. If supplied, it must not be
@@ -298,8 +300,10 @@ class AlbumsResource(SyncAPIResource):
               Accepts multiple `ids=` query params or a single comma-delimited value (e.g.,
               `ids=album_1,album_2`).
 
-          library_id: Library to list albums from. Optional if the user has a single live
-              (non-trashed) library; required when they have multiple.
+          library_id: Library to list albums from. With all-library scope, this ID is optional for a
+              single live (non-trashed) library and required for multiple live libraries. With
+              a credential restricted to selected libraries, always pass an allowed ID or the
+              request returns 403.
 
           limit: Maximum number of albums to return per page (1–200). Defaults to 20.
 
@@ -544,8 +548,10 @@ class AsyncAlbumsResource(AsyncAPIResource):
         Args:
           description: Optional free-form description shown alongside the album name.
 
-          library_id: Library to create the album in. Optional if the user has a single live
-              (non-trashed) library; required when they have multiple.
+          library_id: Library to create the album in. With all-library scope, this ID is optional for
+              a single live (non-trashed) library and required for multiple live libraries.
+              With a credential restricted to selected libraries, always pass an allowed ID or
+              the request returns 403.
 
           name: Display name for the new album. Optional; callers that need to name an album can
               set it here or by updating the album after creation. If supplied, it must not be
@@ -720,8 +726,10 @@ class AsyncAlbumsResource(AsyncAPIResource):
               Accepts multiple `ids=` query params or a single comma-delimited value (e.g.,
               `ids=album_1,album_2`).
 
-          library_id: Library to list albums from. Optional if the user has a single live
-              (non-trashed) library; required when they have multiple.
+          library_id: Library to list albums from. With all-library scope, this ID is optional for a
+              single live (non-trashed) library and required for multiple live libraries. With
+              a credential restricted to selected libraries, always pass an allowed ID or the
+              request returns 403.
 
           limit: Maximum number of albums to return per page (1–200). Defaults to 20.
 

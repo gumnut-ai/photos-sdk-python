@@ -93,8 +93,10 @@ class PeopleResource(SyncAPIResource):
 
           is_hidden: If true, the person is hidden from default listings. Defaults to false.
 
-          library_id: Library to create the person in. Optional if the user has a single live
-              (non-trashed) library; required when they have multiple.
+          library_id: Library to create the person in. With all-library scope, this ID is optional for
+              a single live (non-trashed) library and required for multiple live libraries.
+              With a credential restricted to selected libraries, always pass an allowed ID or
+              the request returns 403.
 
           name: Display name for the new person (e.g., 'Alice'). Optional — unnamed people can
               be named later by updating the person. If supplied, it must not be blank;
@@ -312,8 +314,10 @@ class PeopleResource(SyncAPIResource):
           include_hidden: Include people marked hidden (`is_hidden`). Defaults to `false`, or to `true`
               when `ids` is provided, so lookups by ID still return hidden people.
 
-          library_id: Library to list from. Optional if the user has a single live (non-trashed)
-              library; required when they have multiple.
+          library_id: Library to list from. With all-library scope, this ID is optional for a single
+              live (non-trashed) library and required for multiple live libraries. With a
+              credential restricted to selected libraries, always pass an allowed ID or the
+              request returns 403.
 
           limit: Maximum number of people to return per page (1–200). Defaults to 20.
 
@@ -570,8 +574,10 @@ class AsyncPeopleResource(AsyncAPIResource):
 
           is_hidden: If true, the person is hidden from default listings. Defaults to false.
 
-          library_id: Library to create the person in. Optional if the user has a single live
-              (non-trashed) library; required when they have multiple.
+          library_id: Library to create the person in. With all-library scope, this ID is optional for
+              a single live (non-trashed) library and required for multiple live libraries.
+              With a credential restricted to selected libraries, always pass an allowed ID or
+              the request returns 403.
 
           name: Display name for the new person (e.g., 'Alice'). Optional — unnamed people can
               be named later by updating the person. If supplied, it must not be blank;
@@ -789,8 +795,10 @@ class AsyncPeopleResource(AsyncAPIResource):
           include_hidden: Include people marked hidden (`is_hidden`). Defaults to `false`, or to `true`
               when `ids` is provided, so lookups by ID still return hidden people.
 
-          library_id: Library to list from. Optional if the user has a single live (non-trashed)
-              library; required when they have multiple.
+          library_id: Library to list from. With all-library scope, this ID is optional for a single
+              live (non-trashed) library and required for multiple live libraries. With a
+              credential restricted to selected libraries, always pass an allowed ID or the
+              request returns 403.
 
           limit: Maximum number of people to return per page (1–200). Defaults to 20.
 

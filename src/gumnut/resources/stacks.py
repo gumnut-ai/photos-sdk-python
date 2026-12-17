@@ -174,8 +174,10 @@ class StacksResource(SyncAPIResource):
           asset_ids: Asset IDs (with `asset_` prefix) to group into the new stack — at least 2
               distinct ids, all in the target library.
 
-          library_id: Library to create the stack in. Optional if the user has a single live
-              (non-trashed) library; required when they have multiple.
+          library_id: Library to create the stack in. With all-library scope, this ID is optional for
+              a single live (non-trashed) library and required for multiple live libraries.
+              With a credential restricted to selected libraries, always pass an allowed ID or
+              the request returns 403.
 
           primary_asset_id: Asset ID (with `asset_` prefix) to pin as the stack's cover; must be one of
               `asset_ids`. Omit to leave the cover unpinned — there is no automatic pick, and
@@ -242,8 +244,10 @@ class StacksResource(SyncAPIResource):
               IDs). Accepts multiple `include=` query params or a single comma-delimited
               value. Unknown values return 422.
 
-          library_id: Library to list stacks from. Optional if the user has a single live
-              (non-trashed) library; required when they have multiple.
+          library_id: Library to list stacks from. With all-library scope, this ID is optional for a
+              single live (non-trashed) library and required for multiple live libraries. With
+              a credential restricted to selected libraries, always pass an allowed ID or the
+              request returns 403.
 
           limit: Maximum number of stacks to return per page (1–200). Defaults to 20.
 
@@ -552,8 +556,10 @@ class AsyncStacksResource(AsyncAPIResource):
           asset_ids: Asset IDs (with `asset_` prefix) to group into the new stack — at least 2
               distinct ids, all in the target library.
 
-          library_id: Library to create the stack in. Optional if the user has a single live
-              (non-trashed) library; required when they have multiple.
+          library_id: Library to create the stack in. With all-library scope, this ID is optional for
+              a single live (non-trashed) library and required for multiple live libraries.
+              With a credential restricted to selected libraries, always pass an allowed ID or
+              the request returns 403.
 
           primary_asset_id: Asset ID (with `asset_` prefix) to pin as the stack's cover; must be one of
               `asset_ids`. Omit to leave the cover unpinned — there is no automatic pick, and
@@ -620,8 +626,10 @@ class AsyncStacksResource(AsyncAPIResource):
               IDs). Accepts multiple `include=` query params or a single comma-delimited
               value. Unknown values return 422.
 
-          library_id: Library to list stacks from. Optional if the user has a single live
-              (non-trashed) library; required when they have multiple.
+          library_id: Library to list stacks from. With all-library scope, this ID is optional for a
+              single live (non-trashed) library and required for multiple live libraries. With
+              a credential restricted to selected libraries, always pass an allowed ID or the
+              request returns 403.
 
           limit: Maximum number of stacks to return per page (1–200). Defaults to 20.
 

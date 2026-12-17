@@ -74,8 +74,10 @@ class FacesResource(SyncAPIResource):
           bounding_box: Where the face is, as a box in display-space pixels matching the asset's
               reported `width`/`height`. The box must fit inside those dimensions.
 
-          library_id: Library to create the face in. Optional if the user has a single live
-              (non-trashed) library; required when they have multiple.
+          library_id: Library to create the face in. With all-library scope, this ID is optional for a
+              single live (non-trashed) library and required for multiple live libraries. With
+              a credential restricted to selected libraries, always pass an allowed ID or the
+              request returns 403.
 
           person_id: Optional person ID (with `person_` prefix) to assign this face to at creation.
               Omit to leave it unassigned; assign it later by updating the face. Create the
@@ -135,8 +137,10 @@ class FacesResource(SyncAPIResource):
               `cluster_assignment` object). Accepts multiple `include=` query params or a
               single comma-delimited value.
 
-          library_id: Library the face belongs to. Optional if the user has a single live
-              (non-trashed) library; required when they have multiple.
+          library_id: Library the face belongs to. With all-library scope, this ID is optional for a
+              single live (non-trashed) library and required for multiple live libraries. With
+              a credential restricted to selected libraries, always pass an allowed ID or the
+              request returns 403.
 
           extra_headers: Send extra headers
 
@@ -190,8 +194,10 @@ class FacesResource(SyncAPIResource):
         Args:
           face_id: Face ID (with `face_` prefix) of the face detection to update.
 
-          library_id: Library the face belongs to. Optional if the user has a single live
-              (non-trashed) library; required when they have multiple.
+          library_id: Library the face belongs to. With all-library scope, this ID is optional for a
+              single live (non-trashed) library and required for multiple live libraries. With
+              a credential restricted to selected libraries, always pass an allowed ID or the
+              request returns 403.
 
           person_id: Target person ID (with `person_` prefix) to assign this face to. Pass `null` to
               detach the face from its current person without deleting either. Create the
@@ -264,8 +270,10 @@ class FacesResource(SyncAPIResource):
               of nearby named Persons). Accepts multiple `include=` query params or a single
               comma-delimited value (e.g., `include=cluster_assignment`).
 
-          library_id: Library to list from. Optional if the user has a single live (non-trashed)
-              library; required when they have multiple.
+          library_id: Library to list from. With all-library scope, this ID is optional for a single
+              live (non-trashed) library and required for multiple live libraries. With a
+              credential restricted to selected libraries, always pass an allowed ID or the
+              request returns 403.
 
           limit: Maximum number of faces per page (1–200). Defaults to 20.
 
@@ -330,8 +338,10 @@ class FacesResource(SyncAPIResource):
         Args:
           face_id: Face ID (with `face_` prefix) of the face detection to delete.
 
-          library_id: Library the face belongs to. Optional if the user has a single live
-              (non-trashed) library; required when they have multiple.
+          library_id: Library the face belongs to. With all-library scope, this ID is optional for a
+              single live (non-trashed) library and required for multiple live libraries. With
+              a credential restricted to selected libraries, always pass an allowed ID or the
+              request returns 403.
 
           extra_headers: Send extra headers
 
@@ -404,8 +414,10 @@ class AsyncFacesResource(AsyncAPIResource):
           bounding_box: Where the face is, as a box in display-space pixels matching the asset's
               reported `width`/`height`. The box must fit inside those dimensions.
 
-          library_id: Library to create the face in. Optional if the user has a single live
-              (non-trashed) library; required when they have multiple.
+          library_id: Library to create the face in. With all-library scope, this ID is optional for a
+              single live (non-trashed) library and required for multiple live libraries. With
+              a credential restricted to selected libraries, always pass an allowed ID or the
+              request returns 403.
 
           person_id: Optional person ID (with `person_` prefix) to assign this face to at creation.
               Omit to leave it unassigned; assign it later by updating the face. Create the
@@ -465,8 +477,10 @@ class AsyncFacesResource(AsyncAPIResource):
               `cluster_assignment` object). Accepts multiple `include=` query params or a
               single comma-delimited value.
 
-          library_id: Library the face belongs to. Optional if the user has a single live
-              (non-trashed) library; required when they have multiple.
+          library_id: Library the face belongs to. With all-library scope, this ID is optional for a
+              single live (non-trashed) library and required for multiple live libraries. With
+              a credential restricted to selected libraries, always pass an allowed ID or the
+              request returns 403.
 
           extra_headers: Send extra headers
 
@@ -520,8 +534,10 @@ class AsyncFacesResource(AsyncAPIResource):
         Args:
           face_id: Face ID (with `face_` prefix) of the face detection to update.
 
-          library_id: Library the face belongs to. Optional if the user has a single live
-              (non-trashed) library; required when they have multiple.
+          library_id: Library the face belongs to. With all-library scope, this ID is optional for a
+              single live (non-trashed) library and required for multiple live libraries. With
+              a credential restricted to selected libraries, always pass an allowed ID or the
+              request returns 403.
 
           person_id: Target person ID (with `person_` prefix) to assign this face to. Pass `null` to
               detach the face from its current person without deleting either. Create the
@@ -594,8 +610,10 @@ class AsyncFacesResource(AsyncAPIResource):
               of nearby named Persons). Accepts multiple `include=` query params or a single
               comma-delimited value (e.g., `include=cluster_assignment`).
 
-          library_id: Library to list from. Optional if the user has a single live (non-trashed)
-              library; required when they have multiple.
+          library_id: Library to list from. With all-library scope, this ID is optional for a single
+              live (non-trashed) library and required for multiple live libraries. With a
+              credential restricted to selected libraries, always pass an allowed ID or the
+              request returns 403.
 
           limit: Maximum number of faces per page (1–200). Defaults to 20.
 
@@ -660,8 +678,10 @@ class AsyncFacesResource(AsyncAPIResource):
         Args:
           face_id: Face ID (with `face_` prefix) of the face detection to delete.
 
-          library_id: Library the face belongs to. Optional if the user has a single live
-              (non-trashed) library; required when they have multiple.
+          library_id: Library the face belongs to. With all-library scope, this ID is optional for a
+              single live (non-trashed) library and required for multiple live libraries. With
+              a credential restricted to selected libraries, always pass an allowed ID or the
+              request returns 403.
 
           extra_headers: Send extra headers
 

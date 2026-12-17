@@ -140,8 +140,10 @@ class SearchResource(SyncAPIResource):
               `quality_score`, `thumbhash`, `asset_urls`, `kind`, `current_version_id`) and
               each data field above is null/absent until you request it.
 
-          library_id: Library to search. Optional if the user has a single live (non-trashed) library;
-              required when they have multiple.
+          library_id: Library to search. With all-library scope, this ID is optional for a single live
+              (non-trashed) library and required for multiple live libraries. With a
+              credential restricted to selected libraries, always pass an allowed ID or the
+              request returns 403.
 
           limit: Maximum number of results per page (1–200). Defaults to 20.
 
@@ -323,8 +325,10 @@ class SearchResource(SyncAPIResource):
               provided, both the text and the image count toward relevance. At most 25 MiB.
               Not with `asset_id`.
 
-          library_id: Library to search. Optional if the user has a single live (non-trashed) library;
-              required when they have multiple.
+          library_id: Library to search. With all-library scope, this ID is optional for a single live
+              (non-trashed) library and required for multiple live libraries. With a
+              credential restricted to selected libraries, always pass an allowed ID or the
+              request returns 403.
 
           limit: Maximum number of results per page (1–200). Defaults to 20.
 
@@ -541,8 +545,10 @@ class AsyncSearchResource(AsyncAPIResource):
               `quality_score`, `thumbhash`, `asset_urls`, `kind`, `current_version_id`) and
               each data field above is null/absent until you request it.
 
-          library_id: Library to search. Optional if the user has a single live (non-trashed) library;
-              required when they have multiple.
+          library_id: Library to search. With all-library scope, this ID is optional for a single live
+              (non-trashed) library and required for multiple live libraries. With a
+              credential restricted to selected libraries, always pass an allowed ID or the
+              request returns 403.
 
           limit: Maximum number of results per page (1–200). Defaults to 20.
 
@@ -724,8 +730,10 @@ class AsyncSearchResource(AsyncAPIResource):
               provided, both the text and the image count toward relevance. At most 25 MiB.
               Not with `asset_id`.
 
-          library_id: Library to search. Optional if the user has a single live (non-trashed) library;
-              required when they have multiple.
+          library_id: Library to search. With all-library scope, this ID is optional for a single live
+              (non-trashed) library and required for multiple live libraries. With a
+              credential restricted to selected libraries, always pass an allowed ID or the
+              request returns 403.
 
           limit: Maximum number of results per page (1–200). Defaults to 20.
 

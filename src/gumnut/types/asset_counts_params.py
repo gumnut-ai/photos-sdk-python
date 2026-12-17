@@ -56,8 +56,9 @@ class AssetCountsParams(TypedDict, total=False):
     library_id: Optional[str]
     """Library to count assets in.
 
-    Optional if the user has a single live (non-trashed) library; required when they
-    have multiple.
+    With all-library scope, this ID is optional for a single live (non-trashed)
+    library and required for multiple live libraries. With a credential restricted
+    to selected libraries, always pass an allowed ID or the request returns 403.
     """
 
     limit: int

@@ -371,8 +371,10 @@ class AssetsResource(SyncAPIResource):
               `quality_score`, `thumbhash`, `asset_urls`, `kind`, `current_version_id`) and
               each data field above is null/absent until you request it.
 
-          library_id: Library to list assets from. Optional if the user has a single live
-              (non-trashed) library; required when they have multiple.
+          library_id: Library to list assets from. With all-library scope, this ID is optional for a
+              single live (non-trashed) library and required for multiple live libraries. With
+              a credential restricted to selected libraries, always pass an allowed ID or the
+              request returns 403.
 
           limit: Maximum number of assets to return per page (1–200). Defaults to 20.
 
@@ -582,8 +584,10 @@ class AssetsResource(SyncAPIResource):
         regardless of list order. Only the library owner receives removal reasons.
 
         Args:
-          library_id: Library to check assets in. Optional if the user has a single live (non-trashed)
-              library; required when they have multiple.
+          library_id: Library to check assets in. With all-library scope, this ID is optional for a
+              single live (non-trashed) library and required for multiple live libraries. With
+              a credential restricted to selected libraries, always pass an allowed ID or the
+              request returns 403.
 
           checksum_sha1s: List of base64-encoded SHA-1 checksums to check for existence
 
@@ -684,8 +688,10 @@ class AssetsResource(SyncAPIResource):
               `id` of an entry in the library's contributor list, not a name. An ID that
               matches no contributor returns no assets.
 
-          library_id: Library to cluster assets from. Optional if the user has a single live
-              (non-trashed) library; required when they have multiple.
+          library_id: Library to cluster assets from. With all-library scope, this ID is optional for
+              a single live (non-trashed) library and required for multiple live libraries.
+              With a credential restricted to selected libraries, always pass an allowed ID or
+              the request returns 403.
 
           local_datetime_after: Only include assets captured strictly after this instant (ISO 8601; exclusive).
               Convert a relative or natural-language date phrase ('in 2023') into an explicit
@@ -829,8 +835,10 @@ class AssetsResource(SyncAPIResource):
 
           group_by: Calendar period to use for each count bucket.
 
-          library_id: Library to count assets in. Optional if the user has a single live (non-trashed)
-              library; required when they have multiple.
+          library_id: Library to count assets in. With all-library scope, this ID is optional for a
+              single live (non-trashed) library and required for multiple live libraries. With
+              a credential restricted to selected libraries, always pass an allowed ID or the
+              request returns 403.
 
           limit: Maximum number of time buckets to return per page (1–200). Defaults to 20.
 
@@ -942,8 +950,10 @@ class AssetsResource(SyncAPIResource):
           ids: Asset IDs (each with the `asset_` prefix) to operate on. Up to 200 ids per
               request.
 
-          library_id: Library that owns the assets. Optional if the user has a single live
-              (non-trashed) library; required when they have multiple.
+          library_id: Library that owns the assets. With all-library scope, this ID is optional for a
+              single live (non-trashed) library and required for multiple live libraries. With
+              a credential restricted to selected libraries, always pass an allowed ID or the
+              request returns 403.
 
           extra_headers: Send extra headers
 
@@ -985,8 +995,10 @@ class AssetsResource(SyncAPIResource):
         back to the library or the library is permanently deleted.
 
         Args:
-          library_id: Library whose trashed assets to permanently delete. Optional if the user has a
-              single live (non-trashed) library; required when they have multiple.
+          library_id: Library whose trashed assets to permanently delete. With all-library scope, this
+              ID is optional for a single live (non-trashed) library and required for multiple
+              live libraries. With a credential restricted to selected libraries, always pass
+              an allowed ID or the request returns 403.
 
           extra_headers: Send extra headers
 
@@ -1095,8 +1107,10 @@ class AssetsResource(SyncAPIResource):
           ids: Asset IDs (each with the `asset_` prefix) to operate on. Up to 200 ids per
               request.
 
-          library_id: Library that owns the assets. Optional if the user has a single live
-              (non-trashed) library; required when they have multiple.
+          library_id: Library that owns the assets. With all-library scope, this ID is optional for a
+              single live (non-trashed) library and required for multiple live libraries. With
+              a credential restricted to selected libraries, always pass an allowed ID or the
+              request returns 403.
 
           extra_headers: Send extra headers
 
@@ -1147,8 +1161,10 @@ class AssetsResource(SyncAPIResource):
           ids: Asset IDs (each with the `asset_` prefix) to operate on. Up to 200 ids per
               request.
 
-          library_id: Library that owns the assets. Optional if the user has a single live
-              (non-trashed) library; required when they have multiple.
+          library_id: Library that owns the assets. With all-library scope, this ID is optional for a
+              single live (non-trashed) library and required for multiple live libraries. With
+              a credential restricted to selected libraries, always pass an allowed ID or the
+              request returns 403.
 
           extra_headers: Send extra headers
 
@@ -1578,8 +1594,10 @@ class AsyncAssetsResource(AsyncAPIResource):
               `quality_score`, `thumbhash`, `asset_urls`, `kind`, `current_version_id`) and
               each data field above is null/absent until you request it.
 
-          library_id: Library to list assets from. Optional if the user has a single live
-              (non-trashed) library; required when they have multiple.
+          library_id: Library to list assets from. With all-library scope, this ID is optional for a
+              single live (non-trashed) library and required for multiple live libraries. With
+              a credential restricted to selected libraries, always pass an allowed ID or the
+              request returns 403.
 
           limit: Maximum number of assets to return per page (1–200). Defaults to 20.
 
@@ -1791,8 +1809,10 @@ class AsyncAssetsResource(AsyncAPIResource):
         regardless of list order. Only the library owner receives removal reasons.
 
         Args:
-          library_id: Library to check assets in. Optional if the user has a single live (non-trashed)
-              library; required when they have multiple.
+          library_id: Library to check assets in. With all-library scope, this ID is optional for a
+              single live (non-trashed) library and required for multiple live libraries. With
+              a credential restricted to selected libraries, always pass an allowed ID or the
+              request returns 403.
 
           checksum_sha1s: List of base64-encoded SHA-1 checksums to check for existence
 
@@ -1893,8 +1913,10 @@ class AsyncAssetsResource(AsyncAPIResource):
               `id` of an entry in the library's contributor list, not a name. An ID that
               matches no contributor returns no assets.
 
-          library_id: Library to cluster assets from. Optional if the user has a single live
-              (non-trashed) library; required when they have multiple.
+          library_id: Library to cluster assets from. With all-library scope, this ID is optional for
+              a single live (non-trashed) library and required for multiple live libraries.
+              With a credential restricted to selected libraries, always pass an allowed ID or
+              the request returns 403.
 
           local_datetime_after: Only include assets captured strictly after this instant (ISO 8601; exclusive).
               Convert a relative or natural-language date phrase ('in 2023') into an explicit
@@ -2038,8 +2060,10 @@ class AsyncAssetsResource(AsyncAPIResource):
 
           group_by: Calendar period to use for each count bucket.
 
-          library_id: Library to count assets in. Optional if the user has a single live (non-trashed)
-              library; required when they have multiple.
+          library_id: Library to count assets in. With all-library scope, this ID is optional for a
+              single live (non-trashed) library and required for multiple live libraries. With
+              a credential restricted to selected libraries, always pass an allowed ID or the
+              request returns 403.
 
           limit: Maximum number of time buckets to return per page (1–200). Defaults to 20.
 
@@ -2151,8 +2175,10 @@ class AsyncAssetsResource(AsyncAPIResource):
           ids: Asset IDs (each with the `asset_` prefix) to operate on. Up to 200 ids per
               request.
 
-          library_id: Library that owns the assets. Optional if the user has a single live
-              (non-trashed) library; required when they have multiple.
+          library_id: Library that owns the assets. With all-library scope, this ID is optional for a
+              single live (non-trashed) library and required for multiple live libraries. With
+              a credential restricted to selected libraries, always pass an allowed ID or the
+              request returns 403.
 
           extra_headers: Send extra headers
 
@@ -2196,8 +2222,10 @@ class AsyncAssetsResource(AsyncAPIResource):
         back to the library or the library is permanently deleted.
 
         Args:
-          library_id: Library whose trashed assets to permanently delete. Optional if the user has a
-              single live (non-trashed) library; required when they have multiple.
+          library_id: Library whose trashed assets to permanently delete. With all-library scope, this
+              ID is optional for a single live (non-trashed) library and required for multiple
+              live libraries. With a credential restricted to selected libraries, always pass
+              an allowed ID or the request returns 403.
 
           extra_headers: Send extra headers
 
@@ -2308,8 +2336,10 @@ class AsyncAssetsResource(AsyncAPIResource):
           ids: Asset IDs (each with the `asset_` prefix) to operate on. Up to 200 ids per
               request.
 
-          library_id: Library that owns the assets. Optional if the user has a single live
-              (non-trashed) library; required when they have multiple.
+          library_id: Library that owns the assets. With all-library scope, this ID is optional for a
+              single live (non-trashed) library and required for multiple live libraries. With
+              a credential restricted to selected libraries, always pass an allowed ID or the
+              request returns 403.
 
           extra_headers: Send extra headers
 
@@ -2360,8 +2390,10 @@ class AsyncAssetsResource(AsyncAPIResource):
           ids: Asset IDs (each with the `asset_` prefix) to operate on. Up to 200 ids per
               request.
 
-          library_id: Library that owns the assets. Optional if the user has a single live
-              (non-trashed) library; required when they have multiple.
+          library_id: Library that owns the assets. With all-library scope, this ID is optional for a
+              single live (non-trashed) library and required for multiple live libraries. With
+              a credential restricted to selected libraries, always pass an allowed ID or the
+              request returns 403.
 
           extra_headers: Send extra headers
 
