@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.199.0](https://github.com/gumnut-ai/photos-sdk-python/compare/v0.198.0...v0.199.0) (2026-12-17)
+
+
+### Features
+
+* **api:** api update ([73e3408](https://github.com/gumnut-ai/photos-sdk-python/commit/73e3408eac90e565718bf69235fce68401767fac))
+
 ## [0.198.0](https://github.com/gumnut-ai/photos-sdk-python/compare/v0.197.0...v0.198.0) (2026-12-17)
 
 ### Features
