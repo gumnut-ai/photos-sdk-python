@@ -39,6 +39,7 @@ class TaskListParams(TypedDict, total=False):
             "product_update_subscription",
             "person_metrics_refresh",
             "quality_scoring",
+            "fullsize_render",
         ]
     ]
     """Return only tasks of this type."""

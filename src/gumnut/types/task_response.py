@@ -97,6 +97,7 @@ class TaskResponse(BaseModel):
         "product_update_subscription",
         "person_metrics_refresh",
         "quality_scoring",
+        "fullsize_render",
     ]
     """
     Kind of background processing a task performs: `embedding` (compute the content
@@ -112,9 +113,11 @@ class TaskResponse(BaseModel):
     (compute the blurred placeholder shown while a thumbnail loads),
     `display_proxy_generation` (generate a browser-displayable rendition of an
     original the image CDN cannot transform, such as an oversized or
-    over-dimensioned file), `burst_detection` (detect rapid-fire shots of the same
-    moment and stack them), `product_update_subscription` (enroll an explicitly
-    opted-in new user in product-update email delivery), `person_metrics_refresh`
-    (recompute the face-matching summary of one person after their faces change), or
-    `quality_scoring` (rate an image's photographic quality).
+    over-dimensioned file), `fullsize_render` (render the stored `fullsize` an image
+    version's classification says it needs), `burst_detection` (detect rapid-fire
+    shots of the same moment and stack them), `product_update_subscription` (enroll
+    an explicitly opted-in new user in product-update email delivery),
+    `person_metrics_refresh` (recompute the face-matching summary of one person
+    after their faces change), or `quality_scoring` (rate an image's photographic
+    quality).
     """

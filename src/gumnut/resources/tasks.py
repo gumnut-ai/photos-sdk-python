@@ -71,6 +71,7 @@ class TasksResource(SyncAPIResource):
                 "product_update_subscription",
                 "person_metrics_refresh",
                 "quality_scoring",
+                "fullsize_render",
             ]
         ]
         | Omit = omit,
@@ -246,6 +247,7 @@ class AsyncTasksResource(AsyncAPIResource):
                 "product_update_subscription",
                 "person_metrics_refresh",
                 "quality_scoring",
+                "fullsize_render",
             ]
         ]
         | Omit = omit,
