@@ -108,7 +108,9 @@ class MetadataResponse(BaseModel):
     rating: Optional[int] = None
     """Effective user-or-camera rating from `0` to `5` stars.
 
-    `0` means unrated; values outside this range are normalized to `0`.
+    `0` means unrated; values outside this range are normalized to `0`. Null for a
+    caller who reaches it only through a shared album (in the Gumnut app, a `guest`
+    library).
     """
 
     raw_height: Optional[int] = None
