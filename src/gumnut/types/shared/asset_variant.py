@@ -11,7 +11,10 @@ class AssetVariant(BaseModel):
     """A single image variant with its URL, MIME type, and target width."""
 
     mimetype: str
-    """MIME type of the served image"""
+    """MIME type of the served image.
+
+    A version with a stored full-size rendition can be served in another format.
+    """
 
     url: str
     """URL to fetch this image variant"""
