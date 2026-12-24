@@ -152,6 +152,8 @@ class TestAlbums:
             library_id="library_id",
             limit=1,
             name="name",
+            order="asc",
+            sort="created_at",
             starting_after_id="starting_after_id",
             state="live",
         )
@@ -430,6 +432,8 @@ class TestAsyncAlbums:
             library_id="library_id",
             limit=1,
             name="name",
+            order="asc",
+            sort="created_at",
             starting_after_id="starting_after_id",
             state="live",
         )

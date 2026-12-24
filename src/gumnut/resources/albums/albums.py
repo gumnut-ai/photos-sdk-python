@@ -266,6 +266,8 @@ class AlbumsResource(SyncAPIResource):
         library_id: Optional[str] | Omit = omit,
         limit: int | Omit = omit,
         name: Optional[str] | Omit = omit,
+        order: Optional[Literal["asc", "desc"]] | Omit = omit,
+        sort: Optional[Literal["created_at", "last_modified", "end_date", "name"]] | Omit = omit,
         starting_after_id: Optional[str] | Omit = omit,
         state: Literal["live", "trashed", "all"] | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
@@ -276,12 +278,13 @@ class AlbumsResource(SyncAPIResource):
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> SyncCursorPage[AlbumResponse]:
         """
-        Returns a paginated list of albums ordered by creation time (newest first),
-        optionally filtered by name, asset membership or ID. Use this to enumerate a
-        user's albums or to find which albums contain a specific asset (via `asset_id`).
+        Returns a paginated list of albums, optionally filtered by name, asset
+        membership or ID, newest-created first unless `sort` or `order` is set. Use this
+        to enumerate a user's albums or to find which albums contain a specific asset
+        (via `asset_id`).
 
         By default albums in trash are excluded. Pass `state=trashed` to list them, most
-        recently trashed first, or `state=all` for both.
+        recently trashed first by default, or `state=all` for both.
 
         Returns album metadata only — to list the assets inside an album, list assets
         with `album_id`.
@@ -290,7 +293,9 @@ class AlbumsResource(SyncAPIResource):
         albums the user joined are listed, so `state=trashed` lists none.
 
         **Pagination** is cursor-based: when `has_more` is true, pass the `id` of the
-        last album in `data` as `starting_after_id` to fetch the next page.
+        last album in `data` as `starting_after_id`, with the same `sort`, `order` and
+        filters, to fetch the next page. An album that changes between requests can move
+        in the order, so skip any `id` already received.
 
         Args:
           asset_id: Return only albums that contain this asset. Useful for answering 'which albums
@@ -311,11 +316,20 @@ class AlbumsResource(SyncAPIResource):
               is trimmed; blank values apply no name filter. Characters such as `%` and `_`
               are matched literally.
 
+          order: Sort direction. Defaults to `asc` when `sort=name`, otherwise to `desc` (most
+              recent first). The album ID tie-breaker uses the same direction.
+
+          sort: What to sort by: `created_at`, `last_modified` (when assets were last added or
+              removed, or the name, description or cover changed), `end_date` (the album's
+              newest asset date, or its creation date if it has none), or `name`
+              (alphabetical, locale-aware). Defaults to `created_at`, or to trash time with
+              `state=trashed`.
+
           starting_after_id: Cursor for pagination. Pass the `id` of the last album in the previous
               response's `data` to fetch the next page. Omit for the first page.
 
           state: Which albums to return: `live` (default; excludes albums in trash), `trashed`
-              (only albums in trash, most recently trashed first), or `all` (both).
+              (only albums in trash, most recently trashed first by default), or `all` (both).
 
           extra_headers: Send extra headers
 
@@ -340,6 +354,8 @@ class AlbumsResource(SyncAPIResource):
                         "library_id": library_id,
                         "limit": limit,
                         "name": name,
+                        "order": order,
+                        "sort": sort,
                         "starting_after_id": starting_after_id,
                         "state": state,
                     },
@@ -692,6 +708,8 @@ class AsyncAlbumsResource(AsyncAPIResource):
         library_id: Optional[str] | Omit = omit,
         limit: int | Omit = omit,
         name: Optional[str] | Omit = omit,
+        order: Optional[Literal["asc", "desc"]] | Omit = omit,
+        sort: Optional[Literal["created_at", "last_modified", "end_date", "name"]] | Omit = omit,
         starting_after_id: Optional[str] | Omit = omit,
         state: Literal["live", "trashed", "all"] | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
@@ -702,12 +720,13 @@ class AsyncAlbumsResource(AsyncAPIResource):
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> AsyncPaginator[AlbumResponse, AsyncCursorPage[AlbumResponse]]:
         """
-        Returns a paginated list of albums ordered by creation time (newest first),
-        optionally filtered by name, asset membership or ID. Use this to enumerate a
-        user's albums or to find which albums contain a specific asset (via `asset_id`).
+        Returns a paginated list of albums, optionally filtered by name, asset
+        membership or ID, newest-created first unless `sort` or `order` is set. Use this
+        to enumerate a user's albums or to find which albums contain a specific asset
+        (via `asset_id`).
 
         By default albums in trash are excluded. Pass `state=trashed` to list them, most
-        recently trashed first, or `state=all` for both.
+        recently trashed first by default, or `state=all` for both.
 
         Returns album metadata only — to list the assets inside an album, list assets
         with `album_id`.
@@ -716,7 +735,9 @@ class AsyncAlbumsResource(AsyncAPIResource):
         albums the user joined are listed, so `state=trashed` lists none.
 
         **Pagination** is cursor-based: when `has_more` is true, pass the `id` of the
-        last album in `data` as `starting_after_id` to fetch the next page.
+        last album in `data` as `starting_after_id`, with the same `sort`, `order` and
+        filters, to fetch the next page. An album that changes between requests can move
+        in the order, so skip any `id` already received.
 
         Args:
           asset_id: Return only albums that contain this asset. Useful for answering 'which albums
@@ -737,11 +758,20 @@ class AsyncAlbumsResource(AsyncAPIResource):
               is trimmed; blank values apply no name filter. Characters such as `%` and `_`
               are matched literally.
 
+          order: Sort direction. Defaults to `asc` when `sort=name`, otherwise to `desc` (most
+              recent first). The album ID tie-breaker uses the same direction.
+
+          sort: What to sort by: `created_at`, `last_modified` (when assets were last added or
+              removed, or the name, description or cover changed), `end_date` (the album's
+              newest asset date, or its creation date if it has none), or `name`
+              (alphabetical, locale-aware). Defaults to `created_at`, or to trash time with
+              `state=trashed`.
+
           starting_after_id: Cursor for pagination. Pass the `id` of the last album in the previous
               response's `data` to fetch the next page. Omit for the first page.
 
           state: Which albums to return: `live` (default; excludes albums in trash), `trashed`
-              (only albums in trash, most recently trashed first), or `all` (both).
+              (only albums in trash, most recently trashed first by default), or `all` (both).
 
           extra_headers: Send extra headers
 
@@ -766,6 +796,8 @@ class AsyncAlbumsResource(AsyncAPIResource):
                         "library_id": library_id,
                         "limit": limit,
                         "name": name,
+                        "order": order,
+                        "sort": sort,
                         "starting_after_id": starting_after_id,
                         "state": state,
                     },

@@ -42,6 +42,22 @@ class AlbumListParams(TypedDict, total=False):
     such as `%` and `_` are matched literally.
     """
 
+    order: Optional[Literal["asc", "desc"]]
+    """Sort direction.
+
+    Defaults to `asc` when `sort=name`, otherwise to `desc` (most recent first). The
+    album ID tie-breaker uses the same direction.
+    """
+
+    sort: Optional[Literal["created_at", "last_modified", "end_date", "name"]]
+    """
+    What to sort by: `created_at`, `last_modified` (when assets were last added or
+    removed, or the name, description or cover changed), `end_date` (the album's
+    newest asset date, or its creation date if it has none), or `name`
+    (alphabetical, locale-aware). Defaults to `created_at`, or to trash time with
+    `state=trashed`.
+    """
+
     starting_after_id: Optional[str]
     """Cursor for pagination.
 
@@ -52,5 +68,5 @@ class AlbumListParams(TypedDict, total=False):
     state: Literal["live", "trashed", "all"]
     """
     Which albums to return: `live` (default; excludes albums in trash), `trashed`
-    (only albums in trash, most recently trashed first), or `all` (both).
+    (only albums in trash, most recently trashed first by default), or `all` (both).
     """
