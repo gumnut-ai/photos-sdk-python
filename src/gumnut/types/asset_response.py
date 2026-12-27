@@ -67,11 +67,13 @@ class AssetResponse(BaseModel):
 
     Images: 'original', 'thumbnail', 'small', 'preview', 'large', 'fullsize'.
     Videos: 'original', plus 'thumbnail_image', 'small_image', 'preview_image',
-    'large_image', 'fullsize_image' pointing at the extracted still. 'original' is
-    served with a Content-Disposition attachment header (signed 'dl' filename param)
-    so a top-level navigation saves it to disk, while inline subresource loads
-    (<video>, fetch) still render it. Variant URLs are stable: a derived variant may
-    briefly 404 until its artifact is generated, then serve from the same URL.
+    'large_image', 'fullsize_image' pointing at the extracted still. A size can be
+    missing, so use the ones present: without 'large', use 'preview', or 'fullsize'
+    when you need more detail. 'original' is served with a Content-Disposition
+    attachment header (signed 'dl' filename param) so a top-level navigation saves
+    it to disk, while inline subresource loads (<video>, fetch) still render it. An
+    image size of a new photo, video or edit can answer 404 until it is ready, then
+    the same URL serves it.
     """
 
     bodies: Optional[List[BodyResponse]] = None

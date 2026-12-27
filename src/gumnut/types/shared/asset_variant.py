@@ -11,13 +11,18 @@ class AssetVariant(BaseModel):
     """A single image variant with its URL, MIME type, and target width."""
 
     mimetype: str
-    """MIME type of the served image.
+    """Expected MIME type of this variant.
 
-    A version with a stored full-size rendition can be served in another format.
+    An image size (any variant except 'original') can be served as JPEG, PNG or WebP
+    whatever this says, so go by the response's `Content-Type` header.
     """
 
     url: str
-    """URL to fetch this image variant"""
+    """URL to fetch this variant.
+
+    An image size can answer 404 until it is ready, so retry the same URL a limited
+    number of times.
+    """
 
     width: Optional[int] = None
     """Target width in pixels (null if unknown)"""
