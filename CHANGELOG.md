@@ -1,5 +1,22 @@
 # Changelog
 
+## [0.200.0](https://github.com/gumnut-ai/photos-sdk-python/compare/v0.199.0...v0.200.0) (2027-01-01)
+
+
+### Features
+
+* **api:** api update ([161420d](https://github.com/gumnut-ai/photos-sdk-python/commit/161420d31118949b5dcbc263c913271d21d65ecf))
+* **api:** api update ([a8a963b](https://github.com/gumnut-ai/photos-sdk-python/commit/a8a963b970c5d7eb25e6ea4615dd713a9bd1804e))
+* **api:** api update ([670b245](https://github.com/gumnut-ai/photos-sdk-python/commit/670b245af49814833a0ab43edd8b10845eea834b))
+* **api:** api update ([32447be](https://github.com/gumnut-ai/photos-sdk-python/commit/32447be72959bb175d49e00c67e4d102859fe8ad))
+* **api:** api update ([2e9c85b](https://github.com/gumnut-ai/photos-sdk-python/commit/2e9c85b6a0b82aa8b5ae6ce288bd83344c060d84))
+* **api:** api update ([4c410e3](https://github.com/gumnut-ai/photos-sdk-python/commit/4c410e359036e95f462003a291cad285bd01755e))
+
+
+### Chores
+
+* **deps:** update dependency glob to v14.0.9 [security] ([0e34d84](https://github.com/gumnut-ai/photos-sdk-python/commit/0e34d843d87f14a9fb816214eb4d0a9a8151b352))
+
 ## [0.199.0](https://github.com/gumnut-ai/photos-sdk-python/compare/v0.198.0...v0.199.0) (2026-12-17)
 
 ### Documentation
